@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CopyRight Wise — รู้ทันลิขสิทธิ์และการใช้ผลงานบนโลกออนไลน์</title>
+
+    <!-- Google Fonts: Prompt สำหรับหัวข้อและเมนู, Sarabun สำหรับเนื้อหาอ่านสบายตา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN พร้อมเปิดใช้งาน Dark Mode แบบ class -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.35s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        html {
+            font-size: 16px;
+            transition: font-size 0.2s ease;
+        }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        .hero-dots {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.22) 1.25px, transparent 1.25px);
+            background-size: 24px 24px;
+        }
+        /* สไตล์จุดจับผิดในอีเมลฟิชชิง */
+        .phish-hotspot {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 0.375rem;
+        }
+        .phish-hotspot:hover {
+            background-color: rgba(244, 63, 94, 0.14);
+            outline: 2px dashed rgba(244, 63, 94, 0.6);
+        }
+        .phish-found {
+            background-color: rgba(16, 185, 129, 0.16) !important;
+            outline: 2px solid rgba(16, 185, 129, 0.85) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-200">
+
+    <!-- ==================== READING PROGRESS BAR (TOP) ==================== -->
+    <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200/60 dark:bg-slate-800 z-[60]">
+        <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-emerald-400 to-amber-400 w-0 transition-all duration-75"></div>
+    </div>
+
+    <!-- ==================== 1. STICKY NAVBAR & UTILITIES ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+                <!-- โลโก้และชื่อเว็บ -->
+                <a href="#/home" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-300"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight block leading-none">CopyRight Wise</span>
+                        <span class="font-heading text-[11px] font-medium text-indigo-600 dark:text-indigo-400 block mt-0.5">รู้ทันลิขสิทธิ์ & โลกออนไลน์</span>
+                    </div>
+                </a>
+
+                <!-- เมนูหลัก Desktop ครบ 7 หน้าบังคับ -->
+                <nav aria-label="เมนูหลัก" class="hidden xl:flex items-center gap-1">
+                    <a href="#/home" data-route="#/home" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">1. หน้าแรก</a>
+                    <a href="#/law" data-route="#/law" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">2. กฎหมาย</a>
+                    <a href="#/ethics" data-route="#/ethics" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">3. จริยธรรม</a>
+                    <a href="#/security" data-route="#/security" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">4. ความปลอดภัย</a>
+                    <a href="#/casestudy" data-route="#/casestudy" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">5. กรณีศึกษา</a>
+                    <a href="#/quiz" data-route="#/quiz" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">6. แบบทดสอบ</a>
+                    <a href="#/references" data-route="#/references" class="nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium transition-all">7. อ้างอิง</a>
+                </nav>
+
+                <!-- แถบเครื่องมือด้านบน (Header Utilities) -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- ปุ่มค้นหาอัจฉริยะ -->
+                    <button type="button" onclick="openSearchModal()" title="ค้นหาเนื้อหาข้าม 7 หน้า" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-heading font-medium border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+                        <i data-lucide="search" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                        <span class="hidden sm:inline">ค้นหา</span>
+                    </button>
+
+                    <!-- ปุ่มปรับขนาดตัวอักษร A- / A / A+ -->
+                    <div class="hidden sm:flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-0.5" role="group" aria-label="ปรับขนาดตัวอักษร">
+                        <button type="button" onclick="setFontSize('sm')" id="font-btn-sm" class="px-2 py-1.5 rounded-lg text-xs font-heading font-semibold transition-colors cursor-pointer">A-</button>
+                        <button type="button" onclick="setFontSize('md')" id="font-btn-md" class="px-2 py-1.5 rounded-lg text-xs font-heading font-semibold transition-colors cursor-pointer">A</button>
+                        <button type="button" onclick="setFontSize('lg')" id="font-btn-lg" class="px-2 py-1.5 rounded-lg text-xs font-heading font-semibold transition-colors cursor-pointer">A+</button>
+                    </div>
+
+                    <!-- ปุ่มสลับโหมดมืด/สว่าง -->
+                    <button type="button" onclick="toggleDarkMode()" aria-label="สลับโหมดมืด/สว่าง" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+                        <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden"></i>
+                        <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- ปุ่มเมนูมือถือ -->
+                    <button type="button" id="mobile-menu-btn" aria-label="เปิดปิดเมนู" class="xl:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+                        <i id="menu-open-icon" data-lucide="menu" class="w-5 h-5"></i>
+                        <i id="menu-close-icon" data-lucide="x" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- เมนู Dropdown สำหรับมือถือ/แท็บเล็ต -->
+        <div id="mobile-menu-drawer" class="hidden xl:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 shadow-xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-3">
+                <a href="#/home" data-route="#/home" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">1. หน้าแรก (Home)</a>
+                <a href="#/law" data-route="#/law" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">2. กฎหมายดิจิทัล (Digital Law)</a>
+                <a href="#/ethics" data-route="#/ethics" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">3. จริยธรรมดิจิทัล (Digital Ethics)</a>
+                <a href="#/security" data-route="#/security" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">4. ความปลอดภัยดิจิทัล (Digital Security)</a>
+                <a href="#/casestudy" data-route="#/casestudy" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">5. กรณีศึกษา (Case Study)</a>
+                <a href="#/quiz" data-route="#/quiz" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">6. แบบทดสอบ (Quiz)</a>
+                <a href="#/references" data-route="#/references" class="mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium transition-colors sm:col-span-2">7. แหล่งอ้างอิงและผู้จัดทำ (References)</a>
+            </div>
+            <!-- ปรับขนาดตัวอักษรบนมือถือ -->
+            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 sm:hidden">
+                <span class="text-xs font-heading text-slate-500 dark:text-slate-400">ขนาดตัวอักษร:</span>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="setFontSize('sm')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-heading font-semibold">A-</button>
+                    <button type="button" onclick="setFontSize('md')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-heading font-semibold">A</button>
+                    <button type="button" onclick="setFontSize('lg')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-heading font-semibold">A+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- แถบแสดงเส้นทางปัจจุบัน + ความคืบหน้าการเรียนรู้ (Route Badge & Learning Tracker) -->
+        <div class="bg-slate-900 dark:bg-black text-slate-200 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 font-heading flex-wrap">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="current-page-label" class="font-semibold text-white">1. หน้าแรก (Home)</span>
+                    <span id="route-badge" class="font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40 text-emerald-300 font-semibold">
+                        #/home
+                    </span>
+                    <button type="button" onclick="copyCurrentUrl()" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        <span id="copy-btn-text">คัดลอกลิงก์</span>
+                    </button>
+                </div>
+
+                <!-- Learning Progress Tracker -->
+                <div class="flex items-center gap-2.5 font-heading">
+                    <div class="flex items-center gap-1.5 text-slate-300">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span id="learning-progress-text">ความคืบหน้า: 1/7 หน้า</span>
+                    </div>
+                    <div class="w-20 sm:w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="learning-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 to-indigo-400 transition-all duration-300" style="width: 14%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. MAIN CONTENT VIEWPORT ==================== -->
+    <main id="app-viewport" class="flex-grow">
+        <!-- เนื้อหาของแต่ละหน้าจะถูกเรนเดอร์ที่นี่ผ่าน Hash Router -->
+    </main>
+
+    <!-- ==================== 3. FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white font-heading font-bold text-lg">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                        <span>CopyRight Wise — รู้ทันลิขสิทธิ์และการใช้ผลงานบนโลกออนไลน์</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mt-1.5 max-w-2xl">
+                        เว็บไซต์เพื่อการศึกษาด้านกฎหมายลิขสิทธิ์ จริยธรรมการใช้ผลงานสร้างสรรค์ และความปลอดภัยทางไซเบอร์สำหรับพลเมืองดิจิทัล
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="#/home" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">1. หน้าแรก</a>
+                    <a href="#/law" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">2. กฎหมาย</a>
+                    <a href="#/ethics" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">3. จริยธรรม</a>
+                    <a href="#/security" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">4. ความปลอดภัย</a>
+                    <a href="#/casestudy" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">5. กรณีศึกษา</a>
+                    <a href="#/quiz" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">6. แบบทดสอบ</a>
+                    <a href="#/references" class="font-heading text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors">7. อ้างอิง</a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© 2026 CopyRight Wise Educational Project. จัดทำขึ้นเพื่อการศึกษาและเผยแพร่ความรู้สาธารณะ</p>
+                <p class="font-mono text-slate-500">7 Routes: #/home • #/law • #/ethics • #/security • #/casestudy • #/quiz • #/references</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. FLOATING BUTTONS (BACK TO TOP & SOS) ==================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+        <!-- ปุ่มย้อนกลับขึ้นด้านบน -->
+        <button type="button" id="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="ย้อนกลับขึ้นด้านบน" class="hidden p-3 rounded-full bg-slate-800 hover:bg-slate-700 text-white shadow-lg border border-slate-700 transition-all cursor-pointer">
+            <i data-lucide="arrow-up" class="w-5 h-5"></i>
+        </button>
+
+        <!-- ปุ่ม SOS ฉุกเฉิน -->
+        <button type="button" onclick="openSosModal()" class="font-heading inline-flex items-center gap-2 px-4 py-3 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xl shadow-rose-900/30 transition-all hover:scale-105 cursor-pointer">
+            <i data-lucide="siren" class="w-4 h-4 animate-pulse"></i>
+            <span>SOS ฉุกเฉิน 1441</span>
+        </button>
+    </div>
+
+    <!-- ==================== 5. QUICK SEARCH MODAL ==================== -->
+    <div id="search-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden animate-fade-up">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                <i data-lucide="search" class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+                <input type="text" id="search-input" oninput="handleSearchInput(this.value)" placeholder="ค้นหาคำศัพท์หรือเนื้อหา เช่น Fair Use, มาตรา 32, CC BY, Phishing, AOC 1441..." class="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none text-sm sm:text-base">
+                <button type="button" onclick="closeSearchModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="search-results" class="max-h-80 overflow-y-auto p-3 space-y-1.5">
+                <!-- ผลลัพธ์การค้นหา -->
+            </div>
+            <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 flex items-center justify-between">
+                <span>คลิกที่รายการเพื่อกระโดดไปยังหน้านั้นทันที</span>
+                <span class="font-mono">ESC เพื่อปิด</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 6. SOS EMERGENCY MODAL ==================== -->
+    <div id="sos-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-rose-200 dark:border-rose-900/60 overflow-hidden animate-fade-up">
+            <div class="bg-gradient-to-r from-rose-600 to-rose-700 text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="siren" class="w-6 h-6"></i>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg leading-tight">ศูนย์รับมือเหตุฉุกเฉิน 15 นาทีแรก</h3>
+                        <p class="text-xs text-rose-100">กรณีเผลอกดลิงก์ฟิชชิง โหลดไฟล์เถื่อน หรือถูกยึดเพจ</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSosModal()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="font-heading text-xs font-bold text-rose-700 dark:text-rose-400 uppercase">สายด่วนศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์</span>
+                        <p class="font-heading font-bold text-2xl text-rose-600 dark:text-rose-300 mt-0.5">AOC 1441 (ตลอด 24 ชม.)</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="phone-call" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                        <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <p class="text-slate-700 dark:text-slate-200"><strong>ตัดอินเทอร์เน็ตทันที:</strong> ปิด Wi-Fi หรือเปิดโหมดเครื่องบิน หากเผลอเปิดไฟล์อันตรายจากเว็บเถื่อน</p>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                        <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <p class="text-slate-700 dark:text-slate-200"><strong>เปลี่ยนรหัสผ่าน & เตะอุปกรณ์:</strong> ใช้เครื่องอื่นที่ปลอดภัยเปลี่ยนรหัสผ่าน กด Log out all devices และเปิด 2FA</p>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                        <span class="w-6 h-6 rounded-full bg-rose-600 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <p class="text-slate-700 dark:text-slate-200"><strong>เก็บหลักฐานแจ้งเหตุ:</strong> แคปหน้าจอ URL/อีเมลปลอม แจ้งรายงานแพลตฟอร์ม หรือปรึกษา 1441</p>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <a href="#/security" onclick="closeSosModal()" class="font-heading px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                        ไปที่หน้าความปลอดภัย
+                    </a>
+                    <button type="button" onclick="closeSosModal()" class="font-heading px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold cursor-pointer">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. JAVASCRIPT APPLICATION & ROUTER ==================== -->
+    <script>
+        // ---------- 1. ข้อมูลเส้นทางทั้ง 7 หน้าบังคับ ----------
+        const ROUTES = [
+            { hash: '#/home', title: '1. หน้าแรก (Home)', short: 'หน้าแรก', desc: 'ภาพรวม กลุ่มเป้าหมาย และเช็กความเชื่อผิดๆ' },
+            { hash: '#/law', title: '2. กฎหมายดิจิทัล (Digital Law)', short: 'กฎหมายลิขสิทธิ์', desc: 'พ.ร.บ. ลิขสิทธิ์ 2537, Fair Use และเครื่องมือเช็กเบื้องต้น' },
+            { hash: '#/ethics', title: '3. จริยธรรมดิจิทัล (Digital Ethics)', short: 'จริยธรรมออนไลน์', desc: 'ผลกระทบ ทางเลือก Creative Commons และตัวสร้างเครดิต' },
+            { hash: '#/security', title: '4. ความปลอดภัยดิจิทัล (Digital Security)', short: 'ความปลอดภัยไซเบอร์', desc: 'มัลแวร์ ฟิชชิง เกมจับผิดอีเมลปลอม และเช็กลิสต์' },
+            { hash: '#/casestudy', title: '5. กรณีศึกษา (Case Study)', short: 'กรณีศึกษา', desc: 'ภาพขนมปังจาก Pinterest และจำลองการตัดสินใจ' },
+            { hash: '#/quiz', title: '6. แบบทดสอบ (Quiz)', short: 'แบบทดสอบ', desc: 'แบบทดสอบ 6 ข้อ ตรวจคะแนน และบัตรรับรองผล' },
+            { hash: '#/references', title: '7. แหล่งอ้างอิงและผู้จัดทำ (References)', short: 'อ้างอิงและผู้จัดทำ', desc: 'แหล่งอ้างอิงทางการ เครดิต และตารางตรวจสอบครบ 7 หน้า' }
+        ];
+
+        // ---------- 2. ฐานข้อมูลค้นหาอัจฉริยะ (Quick Search Index) ----------
+        const SEARCH_INDEX = [
+            { title: 'ความเชื่อผิดๆ เรื่องลิขสิทธิ์ (เซฟรูป Google, ©, เพลง 15 วิ, AI)', keywords: 'google เพลง 15 วิ ai © ความเชื่อ จริงหรือมั่ว', route: '#/home', badge: 'หน้า 1' },
+            { title: 'พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 (มาตรา 27 และ 28)', keywords: 'กฎหมาย ลิขสิทธิ์ มาตรา 27 28 ละเมิด ลายน้ำ กรมทรัพย์สินทางปัญญา', route: '#/law', badge: 'หน้า 2' },
+            { title: 'ข้อยกเว้นการละเมิดลิขสิทธิ์ (Fair Use — มาตรา 32)', keywords: 'fair use มาตรา 32 การศึกษา รายงาน ข้อยกเว้น', route: '#/law', badge: 'หน้า 2' },
+            { title: 'เครื่องมือเช็กเบื้องต้น: ใช้ผลงานนี้ได้ไหม?', keywords: 'checker ตรวจสอบ ใช้ได้ไหม เช็ก ลิขสิทธิ์', route: '#/law', badge: 'หน้า 2' },
+            { title: 'ประเด็นจริยธรรมการตัดลายน้ำและใช้ภาพฝึก AI', keywords: 'จริยธรรม ศิลปิน ตัดลายน้ำ ai ผลกระทบ ทางเลือก', route: '#/ethics', badge: 'หน้า 3' },
+            { title: 'คู่มือสัญลักษณ์ Creative Commons (CC0, CC BY, NC, ND, SA)', keywords: 'cc0 cc by nc nd sa creative commons สัญญาอนุญาต', route: '#/ethics', badge: 'หน้า 3' },
+            { title: 'เครื่องมือสร้างข้อความให้เครดิตอัตโนมัติ (Attribution Generator)', keywords: 'เครดิต attribution generator อ้างอิง', route: '#/ethics', badge: 'หน้า 3' },
+            { title: 'มัลแวร์และไวรัสเรียกค่าไถ่จากไฟล์เถื่อน (.exe / .scr)', keywords: 'มัลแวร์ ไวรัส ransomware ไฟล์เถื่อน โปรแกรมเถื่อน', route: '#/security', badge: 'หน้า 4' },
+            { title: 'ฟิชชิงแอบอ้างละเมิดลิขสิทธิ์ (Copyright Phishing) & เกมจับผิดอีเมล', keywords: 'phishing ฟิชชิง อีเมลปลอม ยึดเพจ 2fa จับผิด', route: '#/security', badge: 'หน้า 4' },
+            { title: 'สายด่วน AOC 1441 และลำดับรับมือเหตุฉุกเฉิน 3 ขั้นตอน', keywords: 'aoc 1441 ฉุกเฉิน รับมือ แจ้งเหตุ', route: '#/security', badge: 'หน้า 4' },
+            { title: 'กรณีศึกษา: ภาพขนมปังจาก Pinterest และจำลองการตัดสินใจ', keywords: 'pinterest ขนมปัง แอดมิน ยิงแอด กรณีศึกษา case study dmca', route: '#/casestudy', badge: 'หน้า 5' },
+            { title: 'แบบทดสอบ 6 ข้อ และบัตรรับรองผลการเรียนรู้ (Certificate)', keywords: 'แบบทดสอบ quiz คะแนน เฉลย certificate บัตรรับรอง', route: '#/quiz', badge: 'หน้า 6' },
+            { title: 'แหล่งอ้างอิงทางการ (กรมทรัพย์สินทางปัญญา, ETDA) และผู้จัดทำ', keywords: 'อ้างอิง etda ผู้จัดทำ เครดิต สมาชิก', route: '#/references', badge: 'หน้า 7' }
+        ];
+
+        // ---------- 3. State Management (พร้อมบันทึกใน localStorage) ----------
+        function loadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+        function saveStorage(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+        }
+
+        let visitedPages = loadStorage('cw_visited_pages', ['#/home']);
+        let checklistState = loadStorage('cw_checklist', [false, false, false, false, false, false]);
+        let teamInfo = loadStorage('cw_team_info', {
+            group: 'กลุ่ม CopyRight Wise',
+            members: 'ระบุชื่อ-นามสกุล สมาชิกในกลุ่ม',
+            classRoom: 'ระบุระดับชั้น / รายวิชา',
+            school: 'ระบุชื่อสถานศึกษา'
+        });
+
+        // State ชั่วคราวของแต่ละฟีเจอร์
+        let flippedMyths = {};
+        let checkerState = { purpose: 'edu', source: 'cc', credit: 'yes' };
+        let activeCC = 'CC BY';
+        let attrState = { title: 'ภาพประกอบเมืองดิจิทัล', creator: 'สมชาย ใจดี', url: 'https://example.com/photo', license: 'CC BY 4.0' };
+        let phishingFound = {}; // { sender, urgent, url, password }
+        let caseDecision = null;
+        let userAnswers = {};
+        let quizSubmitted = false;
+        let quizWarning = '';
+        let certName = '';
+        let editingTeam = false;
+
+        // ---------- 4. ข้อมูลประกอบฟีเจอร์แต่ละหน้า ----------
+        const MYTH_CARDS = [
+            {
+                id: 1,
+                myth: 'เซฟรูปจาก Google มาขายของ แค่พิมพ์ "Cr. Google" ใต้ภาพก็ไม่ผิดกฎหมาย?',
+                verdict: 'มั่ว! (ผิดกฎหมาย)',
+                verdictClass: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+                answer: 'การใส่เครดิตไม่เท่ากับการได้รับอนุญาต และ Google เป็นเพียงเครื่องมือค้นหา ไม่ใช่เจ้าของลิขสิทธิ์ การนำภาพไปใช้เชิงพาณิชย์ต้องขออนุญาตเจ้าของภาพก่อนเสมอ'
+            },
+            {
+                id: 2,
+                myth: 'ถ้าภาพหรือบทความไม่มีสัญลักษณ์ © กำกับไว้ แปลว่าไม่มีลิขสิทธิ์ ใช้ได้เลย?',
+                verdict: 'มั่ว! (คุ้มครองทันที)',
+                verdictClass: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+                answer: 'ตาม พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 ผลงานสร้างสรรค์ได้รับความคุ้มครองทันทีที่สร้างเสร็จ โดยไม่จำเป็นต้องจดทะเบียนหรือใส่สัญลักษณ์ ©'
+            },
+            {
+                id: 3,
+                myth: 'นำเพลงฮิตมาใส่คลิปลงโซเชียลไม่เกิน 15 วินาที ไม่ถือว่าละเมิดลิขสิทธิ์?',
+                verdict: 'มั่ว! (ไม่มีกฎ 15 วิ)',
+                verdictClass: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+                answer: 'กฎหมายไม่มีข้อยกเว้นเรื่องความยาววินาที แม้ใช้เพียง 5-10 วินาทีในท่อนฮุกเพื่อโปรโมตสินค้าหรือสร้างรายได้ ก็อาจถูกแจ้งละเมิดลิขสิทธิ์หรือปิดเสียงคลิปได้'
+            },
+            {
+                id: 4,
+                myth: 'ภาพที่สร้างจาก AI ทั้งหมดสามารถนำไปใช้เชิงพาณิชย์ได้โดยไม่มีความเสี่ยง?',
+                verdict: 'ต้องระวัง! (เช็กเงื่อนไข)',
+                verdictClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+                answer: 'ต้องตรวจสอบเงื่อนไขของแพลตฟอร์ม AI ที่ใช้ และระวังไม่ให้ภาพที่สร้างขึ้นไปคล้ายคลึงกับตัวละคร โลโก้ หรือสไตล์งานมีลิขสิทธิ์ของศิลปินที่มีอยู่จริง'
+            }
+        ];
+
+        const CC_LICENSES = {
+            'CC0': { name: 'สาธารณสมบัติ (Public Domain)', commercial: true, modify: true, credit: false, desc: 'เจ้าของผลงานสละสิทธิให้สาธารณชนนำไปใช้ ดัดแปลง และใช้เพื่อการค้าได้ฟรีโดยไม่ต้องให้เครดิต' },
+            'CC BY': { name: 'แสดงที่มา (Attribution)', commercial: true, modify: true, credit: true, desc: 'นำไปใช้ ดัดแปลง และใช้เพื่อการค้าได้ แต่ต้องระบุชื่อผู้สร้างสรรค์และแหล่งที่มาอย่างชัดเจน' },
+            'CC BY-NC': { name: 'แสดงที่มา - ไม่ใช้เพื่อการค้า', commercial: false, modify: true, credit: true, desc: 'ต้องให้เครดิต และห้ามนำไปใช้เพื่อแสวงหากำไรหรือโฆษณาสินค้าโดยเด็ดขาด' },
+            'CC BY-ND': { name: 'แสดงที่มา - ห้ามดัดแปลง', commercial: true, modify: false, credit: true, desc: 'ต้องให้เครดิต และต้องเผยแพร่ตามต้นฉบับเท่านั้น ห้ามตัดต่อ แก้ไข หรือดัดแปลง' },
+            'CC BY-SA': { name: 'แสดงที่มา - อนุญาตแบบเดียวกัน', commercial: true, modify: true, credit: true, desc: 'นำไปดัดแปลงและใช้เชิงพาณิชย์ได้ แต่ผลงานใหม่ต้องเผยแพร่ภายใต้สัญญาอนุญาต CC BY-SA เช่นเดียวกัน' }
+        };
+
+        const PHISH_CLUES = {
+            sender: {
+                title: '1. อีเมลผู้ส่งปลอม (Spoofed Sender)',
+                desc: 'ใช้อีเมล support@meta-copyright-alert99.xyz ซึ่งไม่ใช่โดเมนทางการของแพลตฟอร์ม (เช่น @fb.com หรือ @meta.com)'
+            },
+            urgent: {
+                title: '2. ข่มขู่เร่งรัดเวลา (Artificial Urgency)',
+                desc: 'อ้างว่าเพจจะถูกปิดถาวรภายใน 12 ชั่วโมง เพื่อสร้างความตื่นตระหนกให้เหยื่อรีบกดลิงก์โดยไม่ทันตรวจสอบ'
+            },
+            url: {
+                title: '3. ลิงก์โดเมนแปลกปลอม (Phishing URL)',
+                desc: 'ลิงก์พาไปยังเว็บ meta-appeal-verify.net ซึ่งเป็นเว็บปลอมที่สร้างขึ้นเพื่อดักเก็บข้อมูลบัญชี'
+            },
+            password: {
+                title: '4. ขอให้กรอกรหัสผ่านและรหัส 2FA',
+                desc: 'แพลตฟอร์มทางการจะไม่ส่งลิงก์ให้กรอกรหัสผ่านหรือรหัส OTP เพื่อยื่นอุทธรณ์ลิขสิทธิ์เด็ดขาด'
+            }
+        };
+
+        const CHECKLIST_ITEMS = [
+            { title: 'ดาวน์โหลดสื่อและฟอนต์จากแหล่งที่ถูกลิขสิทธิ์เท่านั้น', desc: 'หลีกเลี่ยงเว็บไซต์แจกโปรแกรมเถื่อนหรือไฟล์แคร็ก เพื่อป้องกันมัลแวร์และไวรัสเรียกค่าไถ่' },
+            { title: 'เปิดแสดงนามสกุลไฟล์ (File Extensions) และตรวจสอบก่อนเปิดทุกครั้ง', desc: 'มั่นใจว่าไฟล์ภาพหรือฟอนต์ไม่ลงท้ายด้วยนามสกุลอันตราย เช่น .exe, .scr หรือ .bat' },
+            { title: 'เปิดใช้งานการยืนยันตัวตนสองชั้น (2FA) ผ่านแอป Authenticator', desc: 'เพิ่มเกราะป้องกันบัญชีเพจและโซเชียลมีเดีย แม้เผลอหลุดรหัสผ่านไปแล้วก็ตาม' },
+            { title: 'ตรวจสอบอีเมลผู้ส่งและชื่อโดเมน (URL) เมื่อได้รับแจ้งเตือนละเมิดลิขสิทธิ์', desc: 'ไม่คลิกลิงก์จากข้อความข่มขู่ว่าจะปิดเพจใน 12-24 ชม. แต่เข้าไปเช็กในแอปทางการโดยตรง' },
+            { title: 'ใส่ลายน้ำโปร่งแสงและลดความละเอียดภาพตัวอย่างก่อนเผยแพร่', desc: 'ช่วยลดความเสี่ยงที่ผู้อื่นจะนำผลงานต้นฉบับไปแอบอ้างหรือพิมพ์จำหน่ายต่อ' },
+            { title: 'เก็บรักษาไฟล์ต้นฉบับ (RAW / PSD / AI) และอัปเดต OS/Antivirus สม่ำเสมอ', desc: 'ใช้ไฟล์ต้นฉบับเป็นหลักฐานยืนยันความเป็นเจ้าของ และปิดช่องโหว่ความปลอดภัยของอุปกรณ์' }
+        ];
+
+        const QUIZ_QUESTIONS = [
+            {
+                id: 1, dim: 'law', badge: 'มิติกฎหมาย', badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+                question: 'ข้อใดกล่าวถูกต้องเกี่ยวกับการได้รับความคุ้มครองตาม พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537?',
+                options: [
+                    'ก. ต้องนำไปจดทะเบียนที่กรมทรัพย์สินทางปัญญาก่อนจึงจะได้รับความคุ้มครอง',
+                    'ข. ได้รับความคุ้มครองทันทีที่สร้างสรรค์ผลงานเสร็จสิ้นโดยไม่ต้องจดทะเบียน',
+                    'ค. หากไม่ใส่สัญลักษณ์ © ไว้บนภาพ ถือว่าใครก็สามารถนำไปใช้ขายต่อได้ฟรี',
+                    'ง. ภาพที่อยู่บน Google Images ทั้งหมดถือเป็นสาธารณสมบัติที่ไม่มีลิขสิทธิ์'
+                ],
+                correct: 1,
+                explanation: 'กฎหมายลิขสิทธิ์ให้ความคุ้มครองผลงานสร้างสรรค์ทันทีนับตั้งแต่สร้างเสร็จ โดยไม่จำเป็นต้องจดทะเบียนหรือใส่สัญลักษณ์ ©'
+            },
+            {
+                id: 2, dim: 'law', badge: 'มิติกฎหมาย (Fair Use)', badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+                question: 'การนำภาพถ่ายของผู้อื่นมาใช้ในกรณีใดต่อไปนี้ เข้าข่ายข้อยกเว้นการละเมิดลิขสิทธิ์ (Fair Use) ตามมาตรา 32?',
+                options: [
+                    'ก. นำภาพมาทำป้ายโปรโมชันลดราคาสินค้าในเพจร้านค้า พร้อมใส่ชื่อช่างภาพใต้ภาพ',
+                    'ข. นำภาพมาพิมพ์ลงบนเสื้อยืดเพื่อจำหน่ายหารายได้เข้าชมรม',
+                    'ค. นำภาพมาประกอบรายงานวิเคราะห์ข่าวส่งอาจารย์ในชั้นเรียน โดยระบุแหล่งที่มาครบถ้วน',
+                    'ง. นำภาพมาตัดต่อเปลี่ยนสีใหม่แล้วโพสต์ลงเพจเพื่อเพิ่มยอดผู้ติดตาม'
+                ],
+                correct: 2,
+                explanation: 'การใช้เพื่อการศึกษาหรือวิจัยในชั้นเรียน โดยไม่แสวงหากำไร และมีการอ้างอิงแหล่งที่มาอย่างเหมาะสม เข้าข่าย Fair Use ตามมาตรา 32'
+            },
+            {
+                id: 3, dim: 'ethics', badge: 'มิติจริยธรรม (CC)', badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+                question: 'หากคุณต้องการนำภาพถ่ายจากคลังภาพฟรีที่มีสัญลักษณ์ CC BY-NC มาใช้งาน คุณต้องปฏิบัติอย่างไร?',
+                options: [
+                    'ก. นำไปใช้ทำโฆษณาสินค้าได้ แต่ต้องให้เครดิตผู้สร้างสรรค์',
+                    'ข. นำไปใช้ประกอบบทความให้ความรู้ที่ไม่แสวงหากำไรได้ และต้องให้เครดิตผู้สร้างสรรค์',
+                    'ค. นำไปดัดแปลงและขายต่อได้โดยไม่ต้องระบุชื่อผู้สร้างสรรค์',
+                    'ง. ห้ามนำไปเผยแพร่ต่อในทุกกรณี แม้จะใช้เพื่อการศึกษาก็ตาม'
+                ],
+                correct: 1,
+                explanation: 'BY หมายถึงต้องให้เครดิตเจ้าของผลงาน และ NC (Non-Commercial) หมายถึงห้ามนำไปใช้เพื่อวัตถุประสงค์ทางการค้าหรือแสวงหากำไร'
+            },
+            {
+                id: 4, dim: 'security', badge: 'มิติความปลอดภัย', badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+                question: 'คุณได้รับอีเมลแจ้งเตือนว่า "เพจของคุณละเมิดลิขสิทธิ์ กรุณาคลิกลิงก์เพื่อกรอกรหัสผ่านยืนยันตัวตนภายใน 12 ชั่วโมง" สิ่งแรกที่ควรทำคือข้อใด?',
+                options: [
+                    'ก. รีบกดลิงก์และกรอกรหัสผ่านทันทีเพื่อรักษาเพจไว้',
+                    'ข. ตอบกลับอีเมลเพื่อส่งสำเนาบัตรประชาชนไปยืนยันความบริสุทธิ์',
+                    'ค. ตรวจสอบที่อยู่อีเมลผู้ส่งและชื่อโดเมน (URL) อย่างละเอียด และไม่คลิกลิงก์ที่น่าสงสัย',
+                    'ง. ส่งต่ออีเมลนี้ให้แอดมินทุกคนในเพจช่วยกันกดยืนยัน'
+                ],
+                correct: 2,
+                explanation: 'นี่คือกลโกง Copyright Phishing ที่อาศัยความตื่นตระหนกมาหลอกขโมยรหัสผ่าน ควรตรวจสอบผ่านเมนูแจ้งเตือนในแอปพลิเคชันทางการโดยตรง'
+            },
+            {
+                id: 5, dim: 'ethics', badge: 'สถานการณ์จำลอง 1', badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+                question: 'แอดมินเพจร้านเสื้อผ้านำภาพวาดของศิลปินอิสระมาสกรีนลงบนถุงผ้าแจกแถมลูกค้าที่ซื้อสินค้าครบ 500 บาท การกระทำนี้เป็นอย่างไร?',
+                options: [
+                    'ก. ไม่ผิดกฎหมาย เพราะเป็นการแจกฟรี ไม่ได้คิดเงินค่าถุงผ้าโดยตรง',
+                    'ข. ผิดเฉพาะด้านจริยธรรม แต่ไม่ผิดกฎหมายเพราะไม่ได้ตัดลายน้ำออก',
+                    'ค. ผิดทั้งกฎหมายลิขสิทธิ์และจริยธรรม เพราะเป็นการใช้ผลงานเพื่อส่งเสริมการขายโดยไม่ได้รับอนุญาต',
+                    'ง. ไม่มีความผิดใดๆ หากแอดมินทักแชตไปบอกศิลปินหลังจากแจกถุงผ้าหมดแล้ว'
+                ],
+                correct: 2,
+                explanation: 'แม้จะไม่ได้ขายถุงผ้าโดยตรง แต่การนำมาเป็นของแถมเพื่อกระตุ้นยอดขายถือเป็นการใช้ประโยชน์ทางการค้า ซึ่งละเมิดลิขสิทธิ์และเอาเปรียบศิลปิน'
+            },
+            {
+                id: 6, dim: 'security', badge: 'สถานการณ์จำลอง 2', badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+                question: 'นักเรียนดาวน์โหลดไฟล์ "ฟอนต์สวยฟรี_2026.exe" จากเว็บแจกไฟล์เถื่อนแล้วเผลอกดเปิดจนเครื่องค้าง สิ่งแรกที่ควรทำทันทีคือข้อใด?',
+                options: [
+                    'ก. ตัดการเชื่อมต่ออินเทอร์เน็ต (ปิด Wi-Fi / ถอดสาย LAN) ทันทีเพื่อระงับการแพร่กระจายของมัลแวร์',
+                    'ข. รีบส่งไฟล์นั้นให้เพื่อนช่วยลองเปิดดูว่ามีไวรัสจริงหรือไม่',
+                    'ค. ล็อกอินเข้าแอปธนาคารบนเครื่องนั้นเพื่อเช็กว่าเงินยังอยู่ครบไหม',
+                    'ง. ปล่อยทิ้งไว้เฉยๆ เดี๋ยวเครื่องก็กลับมาทำงานปกติเอง'
+                ],
+                correct: 0,
+                explanation: 'ไฟล์ .exe ที่ปลอมเป็นฟอนต์มักเป็นมัลแวร์หรือแรนซัมแวร์ การตัดอินเทอร์เน็ตทันทีจะช่วยหยุดการส่งข้อมูลออกและการสื่อสารกับเซิร์ฟเวอร์มิจฉาชีพ'
+            }
+        ];
+
+        // ---------- 5. UTILITY FUNCTIONS (Theme, Font, Progress, Clipboard, Modals) ----------
+        function initThemeAndFont() {
+            const savedTheme = loadStorage('cw_theme', 'light');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeIcons();
+
+            const savedFont = loadStorage('cw_font_size', 'md');
+            setFontSize(savedFont, false);
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            saveStorage('cw_theme', isDark ? 'dark' : 'light');
+            updateThemeIcons();
+        }
+
+        function updateThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
+            if (sun && moon) {
+                sun.classList.toggle('hidden', !isDark);
+                moon.classList.toggle('hidden', isDark);
+            }
+        }
+
+        function setFontSize(size, save = true) {
+            const map = { sm: '14px', md: '16px', lg: '18px' };
+            document.documentElement.style.fontSize = map[size] || '16px';
+            if (save) saveStorage('cw_font_size', size);
+
+            ['sm', 'md', 'lg'].forEach(k => {
+                const btn = document.getElementById(`font-btn-${k}`);
+                if (!btn) return;
+                if (k === size) {
+                    btn.className = 'px-2 py-1.5 rounded-lg text-xs font-heading font-bold bg-indigo-600 text-white transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'px-2 py-1.5 rounded-lg text-xs font-heading font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer';
+                }
+            });
+        }
+
+        function updateLearningProgress(hash) {
+            if (!visitedPages.includes(hash)) {
+                visitedPages.push(hash);
+                saveStorage('cw_visited_pages', visitedPages);
+            }
+            const count = visitedPages.length;
+            const pct = Math.round((count / ROUTES.length) * 100);
+            const textEl = document.getElementById('learning-progress-text');
+            const fillEl = document.getElementById('learning-progress-fill');
+            if (textEl) textEl.textContent = `ความคืบหน้า: ${count}/${ROUTES.length} หน้า`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+        }
+
+        function copyTextToClipboard(text, btnId, defaultLabel) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                const el = document.getElementById(btnId);
+                if (el) {
+                    el.textContent = 'คัดลอกแล้ว!';
+                    setTimeout(() => { el.textContent = defaultLabel; }, 2000);
+                }
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyCurrentUrl() {
+            copyTextToClipboard(window.location.href, 'copy-btn-text', 'คัดลอกลิงก์');
+        }
+
+        // Quick Search Modal
+        function openSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.remove('hidden');
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearchInput('');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeSearchModal() {
+            document.getElementById('search-modal').classList.add('hidden');
+        }
+
+        function handleSearchInput(query) {
+            const q = query.trim().toLowerCase();
+            const container = document.getElementById('search-results');
+            const matches = SEARCH_INDEX.filter(item =>
+                item.title.toLowerCase().includes(q) || item.keywords.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500">ไม่พบเนื้อหาที่ตรงกับ "${query}" ลองค้นหาคำว่า Fair Use, CC BY หรือ Phishing</div>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(m => `
+                <button type="button" onclick="navigateFromSearch('${m.route}')" class="w-full text-left p-3 rounded-2xl hover:bg-indigo-50 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition-colors cursor-pointer">
+                    <div>
+                        <span class="font-heading font-semibold text-sm text-slate-900 dark:text-white block">${m.title}</span>
+                        <span class="text-xs text-slate-500 font-mono">${m.route}</span>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-heading text-xs font-bold">${m.badge}</span>
+                </button>
+            `).join('');
+        }
+
+        function navigateFromSearch(route) {
+            closeSearchModal();
+            window.location.hash = route;
+        }
+
+        // SOS Modal
+        function openSosModal() {
+            document.getElementById('sos-modal').classList.remove('hidden');
+        }
+        function closeSosModal() {
+            document.getElementById('sos-modal').classList.add('hidden');
+        }
+
+        // ---------- 6. PAGE NAVIGATION FOOTER ----------
+        function renderPageNavigation(currentHash) {
+            const idx = ROUTES.findIndex(r => r.hash === currentHash);
+            const prev = idx > 0 ? ROUTES[idx - 1] : null;
+            const next = idx < ROUTES.length - 1 ? ROUTES[idx + 1] : null;
+
+            return `
+                <div class="mt-14 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                    ${prev ? `
+                        <a href="${prev.hash}" class="group flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shadow-sm transition-all">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-950 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:text-indigo-600 transition-colors">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-xs text-slate-400 font-heading">บทก่อนหน้า</span>
+                                <span class="block text-sm font-heading font-semibold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">${prev.title}</span>
+                            </div>
+                        </a>
+                    ` : '<div></div>'}
+
+                    ${next ? `
+                        <a href="${next.hash}" class="group flex items-center justify-end gap-3 px-5 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all">
+                            <div class="text-right">
+                                <span class="block text-xs text-indigo-200 font-heading">บทถัดไป</span>
+                                <span class="block text-sm font-heading font-semibold">${next.title}</span>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </div>
+                        </a>
+                    ` : `
+                        <a href="#/home" class="group flex items-center justify-end gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 text-white shadow-md transition-all">
+                            <div class="text-right">
+                                <span class="block text-xs text-slate-400 dark:text-indigo-200 font-heading">ครบทุกหน้าแล้ว</span>
+                                <span class="block text-sm font-heading font-semibold">กลับสู่หน้าแรก</span>
+                            </div>
+                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
+                                <i data-lucide="home" class="w-4 h-4"></i>
+                            </div>
+                        </a>
+                    `}
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 1: HOME (#/home) ====================
+        function renderHomePage() {
+            const readBadge = (hash) => visitedPages.includes(hash)
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-heading text-[11px] font-bold"><i data-lucide="check" class="w-3 h-3"></i> อ่านแล้ว</span>`
+                : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-heading text-[11px] font-medium">ยังไม่อ่าน</span>`;
+
+            return `
+                <div class="animate-fade-up">
+                    <!-- Hero Section -->
+                    <section class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white overflow-hidden">
+                        <div class="absolute inset-0 hero-dots opacity-60"></div>
+                        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                            <div class="max-w-3xl">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-heading font-medium mb-5">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                                    ศูนย์การเรียนรู้พลเมืองดิจิทัล ครบ 3 มิติ (กฎหมาย • จริยธรรม • ความปลอดภัย)
+                                </span>
+                                <h1 class="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+                                    CopyRight Wise — <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-emerald-300 to-amber-200">รู้ทันลิขสิทธิ์และการใช้ผลงานบนโลกออนไลน์</span>
+                                </h1>
+                                <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+                                    เรียนรู้ขอบเขตทางกฎหมาย จริยธรรมการให้เกียรติเจ้าของผลงาน และวิธีป้องกันภัยไซเบอร์ที่แฝงมากับการดาวน์โหลดและเผยแพร่สื่อดิจิทัล พร้อมเครื่องมือทดลองใช้งานจริงในทุกบทเรียน
+                                </p>
+                                <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+                                    <a href="#/law" class="font-heading inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold shadow-lg transition-all">
+                                        <i data-lucide="scale" class="w-5 h-5"></i>
+                                        เริ่มต้นเรียนรู้กฎหมายลิขสิทธิ์
+                                    </a>
+                                    <a href="#/casestudy" class="font-heading inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold backdrop-blur-sm transition-all">
+                                        <i data-lucide="book-open-check" class="w-5 h-5 text-amber-300"></i>
+                                        ศึกษากรณีศึกษา (Case Study)
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <!-- กลุ่มเป้าหมาย & การนำความรู้ไปใช้ -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+                            <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center">
+                                        <i data-lucide="users" class="w-5 h-5"></i>
+                                    </div>
+                                    <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white">กลุ่มเป้าหมายของเว็บไซต์</h2>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                                    ออกแบบให้เข้าใจง่าย เหมาะสำหรับผู้ที่ใช้งานและเผยแพร่สื่อดิจิทัลในชีวิตประจำวัน:
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-medium">นักเรียน / นักศึกษา</span>
+                                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-medium">ครีเอเตอร์</span>
+                                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-medium">แอดมินเพจร้านค้า</span>
+                                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-medium">ผู้ใช้โซเชียลทั่วไป</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+                                        <i data-lucide="compass" class="w-5 h-5"></i>
+                                    </div>
+                                    <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white">ผู้อ่านจะนำความรู้ไปใช้อย่างไร?</h2>
+                                </div>
+                                <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><span>แยกแยะสื่อที่ใช้ได้ฟรี (Fair Use / CC) กับสื่อที่ต้องขออนุญาต</span></li>
+                                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><span>สร้างข้อความให้เครดิตมาตรฐานได้อย่างถูกต้องและมีจริยธรรม</span></li>
+                                    <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i><span>ป้องกันอุปกรณ์และเพจจากมัลแวร์ไฟล์เถื่อนและฟิชชิงแอบอ้างลิขสิทธิ์</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- การ์ดสรุป 3 เสาหลัก พร้อมสถานะการอ่าน -->
+                        <div class="mb-5">
+                            <h2 class="font-heading font-bold text-2xl text-slate-900 dark:text-white">3 เสาหลักที่คุณจะได้เรียนรู้</h2>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm">คลิกที่แต่ละการ์ดเพื่อเข้าสู่บทเรียน (ระบบจะบันทึกสถานะการอ่านอัตโนมัติ)</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                            <a href="#/law" class="group bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-5">
+                                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <i data-lucide="scale" class="w-6 h-6"></i>
+                                        </div>
+                                        ${readBadge('#/law')}
+                                    </div>
+                                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-2">1. กฎหมายลิขสิทธิ์</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">พ.ร.บ. ลิขสิทธิ์ 2537 มาตรา 27, 28, 32 (Fair Use) พร้อมเครื่องมือเช็กสิทธิ์การใช้งานเบื้องต้น</p>
+                                </div>
+                                <div class="mt-6 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-indigo-600 dark:text-indigo-400">เข้าสู่บทเรียน <i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                            </a>
+
+                            <a href="#/ethics" class="group bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-5">
+                                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                                        </div>
+                                        ${readBadge('#/ethics')}
+                                    </div>
+                                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-2">2. จริยธรรมดิจิทัล</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">ผลกระทบของการตัดลายน้ำ คู่มือ Creative Commons และเครื่องมือสร้างข้อความเครดิตอัตโนมัติ</p>
+                                </div>
+                                <div class="mt-6 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-emerald-600 dark:text-emerald-400">เข้าสู่บทเรียน <i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                            </a>
+
+                            <a href="#/security" class="group bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 hover:border-rose-400 hover:shadow-lg transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-5">
+                                        <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                                        </div>
+                                        ${readBadge('#/security')}
+                                    </div>
+                                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-2">3. ความปลอดภัยดิจิทัล</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">รู้ทันมัลแวร์ไฟล์เถื่อน เล่นเกมจับผิดอีเมลฟิชชิง และเช็กลิสต์ความปลอดภัย 6 ข้อ</p>
+                                </div>
+                                <div class="mt-6 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-rose-600 dark:text-rose-400">เข้าสู่บทเรียน <i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+                            </a>
+                        </div>
+
+                        <!-- ฟีเจอร์พิเศษ: จริงหรือมั่ว? เช็กความเชื่อผิดๆ เรื่องลิขสิทธิ์ -->
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                    <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                                </div>
+                                <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">จริงหรือมั่ว? เช็กความเชื่อผิดๆ เรื่องลิขสิทธิ์</h2>
+                            </div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">คลิกที่แต่ละการ์ดเพื่อพลิกดูคำเฉลยที่ถูกต้อง</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${MYTH_CARDS.map(card => {
+                                    const isOpen = !!flippedMyths[card.id];
+                                    return `
+                                        <button type="button" onclick="toggleMyth(${card.id})" class="text-left p-5 rounded-2xl border-2 transition-all cursor-pointer ${isOpen ? 'bg-indigo-50/60 dark:bg-indigo-950/30 border-indigo-400' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-indigo-300'}">
+                                            <div class="flex items-start justify-between gap-3">
+                                                <span class="font-heading font-semibold text-sm sm:text-base text-slate-900 dark:text-white">${card.id}. ${card.myth}</span>
+                                                <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5 text-slate-400 shrink-0 mt-0.5"></i>
+                                            </div>
+                                            ${isOpen ? `
+                                                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 animate-fade-up">
+                                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-heading font-bold mb-2 ${card.verdictClass}">${card.verdict}</span>
+                                                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${card.answer}</p>
+                                                </div>
+                                            ` : `
+                                                <span class="inline-block mt-3 text-xs font-heading font-semibold text-indigo-600 dark:text-indigo-400">คลิกเพื่อดูคำเฉลย →</span>
+                                            `}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        ${renderPageNavigation('#/home')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 2: DIGITAL LAW (#/law) ====================
+        function evaluateFairUseChecker() {
+            const { purpose, source, credit } = checkerState;
+            if (source === 'permitted') {
+                return {
+                    status: 'ใช้งานได้อย่างถูกต้องตามกฎหมาย',
+                    color: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200',
+                    icon: 'check-circle-2',
+                    detail: 'คุณได้รับอนุญาตจากเจ้าของลิขสิทธิ์โดยตรงแล้ว ควรเก็บหลักฐานการอนุญาต (เช่น แชตหรือใบเสร็จ) และปฏิบัติตามเงื่อนไขที่ตกลงกันไว้'
+                };
+            }
+            if (source === 'cc') {
+                if (purpose === 'commercial') {
+                    return {
+                        status: 'ใช้ได้เฉพาะสัญญาอนุญาตที่ไม่มี NC (Non-Commercial)',
+                        color: 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200',
+                        icon: 'alert-triangle',
+                        detail: 'หากเป็น CC0 หรือ CC BY สามารถใช้เชิงพาณิชย์ได้ (ต้องใส่เครดิตหากเป็น CC BY) แต่หากมีสัญลักษณ์ NC ห้ามนำไปใช้ขายของหรือยิงแอดเด็ดขาด'
+                    };
+                }
+                return {
+                    status: credit === 'yes' ? 'ใช้งานได้ตามเงื่อนไข Creative Commons' : 'ควรใส่เครดิตให้ครบถ้วนก่อนใช้งาน',
+                    color: credit === 'yes' ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200',
+                    icon: credit === 'yes' ? 'check-circle-2' : 'alert-triangle',
+                    detail: credit === 'yes'
+                        ? 'การใช้สื่อ CC เพื่อการศึกษาหรือส่วนตัวพร้อมระบุเครดิตผู้สร้างสรรค์ ถือว่าถูกต้องและปลอดภัย'
+                        : 'สื่อ Creative Commons ส่วนใหญ่ (ยกเว้น CC0) กำหนดให้ต้องระบุชื่อผู้สร้างสรรค์และแหล่งที่มาเสมอ'
+                };
+            }
+            // source === 'google'
+            if (purpose === 'commercial') {
+                return {
+                    status: 'ห้ามใช้! เสี่ยงละเมิดลิขสิทธิ์สูง (มาตรา 27)',
+                    color: 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200',
+                    icon: 'x-circle',
+                    detail: 'การเซฟภาพจาก Google/Pinterest ไปใช้เชิงพาณิชย์โดยไม่ได้รับอนุญาต ถือว่าละเมิดลิขสิทธิ์ทันที แม้จะใส่เครดิตใต้ภาพก็ตาม'
+                };
+            }
+            return {
+                status: credit === 'yes' ? 'อาจเข้าข่ายข้อยกเว้น Fair Use (มาตรา 32)' : 'เสี่ยงผิดเงื่อนไข Fair Use เพราะไม่ระบุที่มา',
+                color: 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200',
+                icon: 'alert-triangle',
+                detail: 'การใช้เพื่อการศึกษาหรือส่วนตัวในปริมาณพอเหมาะและไม่แสวงหากำไร อาจเข้าข่าย Fair Use แต่ต้องอ้างอิงแหล่งที่มาให้ชัดเจน และห้ามนำไปเผยแพร่เพื่อสร้างรายได้'
+            };
+        }
+
+        function renderLawPage() {
+            const verdict = evaluateFairUseChecker();
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-up">
+                    <div class="mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-heading text-xs font-semibold mb-3">
+                            <i data-lucide="scale" class="w-3.5 h-3.5"></i> หน้า 2 • กฎหมายดิจิทัล (Digital Law)
+                        </span>
+                        <h1 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">พระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537</h1>
+                        <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg mt-2">(และฉบับแก้ไขเพิ่มเติม) — กฎหมายหลักที่คุ้มครองผลงานสร้างสรรค์ของไทย</p>
+                    </div>
+
+                    <!-- สรุปสาระสำคัญ + ลิงก์ต้นฉบับ -->
+                    <div class="bg-gradient-to-r from-indigo-700 to-slate-900 text-white rounded-3xl p-7 shadow-md mb-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div class="max-w-3xl">
+                                <h2 class="font-heading font-bold text-xl mb-2 flex items-center gap-2">
+                                    <i data-lucide="award" class="w-5 h-5 text-emerald-300"></i>
+                                    หลักการสำคัญ: คุ้มครองทันทีโดยไม่ต้องจดทะเบียน
+                                </h2>
+                                <p class="text-indigo-100 leading-relaxed text-sm sm:text-base">
+                                    ลิขสิทธิ์คือสิทธิแต่เพียงผู้เดียวของเจ้าของผลงานสร้างสรรค์ (ภาพถ่าย ภาพวาด บทความ เพลง วิดีโอ โปรแกรมคอมพิวเตอร์) โดยได้รับความคุ้มครองทันทีที่สร้างสรรค์ผลงานเสร็จสิ้นโดยไม่จำเป็นต้องจดทะเบียน
+                                </p>
+                            </div>
+                            <a href="https://www.ipthailand.go.th" target="_blank" rel="noopener noreferrer" class="font-heading shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-indigo-800 hover:bg-indigo-50 font-semibold text-sm shadow transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                ต้นฉบับ (กรมทรัพย์สินทางปัญญา)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- มาตรา 27, 28 และ มาตรา 32 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-heading text-xs font-bold mb-3">มาตรา 27 และ มาตรา 28</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-3">การละเมิดลิขสิทธิ์ & ข้อมูลบริหารสิทธิ</h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                การทำซ้ำ ดัดแปลง หรือเผยแพร่ต่อสาธารณชนซึ่งงานอันมีลิขสิทธิ์ของผู้อื่นโดยไม่ได้รับอนุญาต ถือเป็นการละเมิดลิขสิทธิ์ รวมถึง<strong>การลบหรือเปลี่ยนแปลงข้อมูลบริหารสิทธิ</strong> เช่น การตัดลายน้ำ โลโก้ หรือเครดิตเจ้าของภาพออก
+                            </p>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-heading text-xs font-bold mb-3">มาตรา 32 (Fair Use)</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-3">ข้อยกเว้นการละเมิดลิขสิทธิ์</h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                นำผลงานผู้อื่นมาใช้ได้โดยไม่ละเมิด หากใช้เพื่อ<strong>การศึกษา วิจัย ติชมวิจารณ์ หรือเสนอข่าว</strong> โดยต้องไม่ขัดต่อการแสวงหาประโยชน์ตามปกติของเจ้าของลิขสิทธิ์ ไม่กระทบสิทธิเกินสมควร และต้องรับรู้ถึงความเป็นเจ้าของ (ให้เครดิต)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ตารางเปรียบเทียบตัวอย่างการใช้งานจริง -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-10">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                            <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white">ตารางเปรียบเทียบตัวอย่างการใช้งานจริง (ทำได้ vs ผิดกฎหมาย)</h2>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-heading text-sm">
+                                        <th class="py-3.5 px-6 border-b border-slate-200 dark:border-slate-700">พฤติกรรมการใช้งานสื่อออนไลน์</th>
+                                        <th class="py-3.5 px-6 border-b border-slate-200 dark:border-slate-700 w-40">สถานะ</th>
+                                        <th class="py-3.5 px-6 border-b border-slate-200 dark:border-slate-700">เหตุผลทางกฎหมาย</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                                    <tr>
+                                        <td class="py-4 px-6 font-medium text-slate-900 dark:text-white">นำภาพข่าวมาประกอบรายงานส่งครู พร้อมระบุชื่อผู้ถ่ายและลิงก์</td>
+                                        <td class="py-4 px-6"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-heading text-xs font-bold"><i data-lucide="check" class="w-3.5 h-3.5"></i> ทำได้ (Fair Use)</span></td>
+                                        <td class="py-4 px-6 text-slate-600 dark:text-slate-400">เข้าข่ายมาตรา 32 ใช้เพื่อการศึกษา ไม่แสวงหากำไร และให้เครดิตครบ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-6 font-medium text-slate-900 dark:text-white">เซฟรูปจาก Google/Pinterest มาตัดต่อใส่ราคาขายของบนเพจ</td>
+                                        <td class="py-4 px-6"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-heading text-xs font-bold"><i data-lucide="x" class="w-3.5 h-3.5"></i> ผิดกฎหมาย</span></td>
+                                        <td class="py-4 px-6 text-slate-600 dark:text-slate-400">ละเมิดมาตรา 27 ทำซ้ำ/ดัดแปลงเพื่อการค้าโดยไม่ได้รับอนุญาต</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-6 font-medium text-slate-900 dark:text-white">ใช้ภาพสัญญาอนุญาต CC0 (Public Domain) มาตกแต่งเว็บไซต์</td>
+                                        <td class="py-4 px-6"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-heading text-xs font-bold"><i data-lucide="check" class="w-3.5 h-3.5"></i> ทำได้</span></td>
+                                        <td class="py-4 px-6 text-slate-600 dark:text-slate-400">เจ้าของผลงานอนุญาตให้สาธารณชนใช้ได้ฟรีทั้งส่วนตัวและเชิงพาณิชย์</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ฟีเจอร์พิเศษ: Interactive Fair Use & Permission Checker -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border-2 border-indigo-200 dark:border-indigo-900/70 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                                <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                            </div>
+                            <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">เครื่องมือช่วยเช็กเบื้องต้น: ใช้ผลงานนี้ได้ไหม?</h2>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">เลือกเงื่อนไขการใช้งานของคุณเพื่อให้ระบบประเมินคำแนะนำทางกฎหมายเบื้องต้นทันที</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 uppercase block mb-2">1. วัตถุประสงค์การใช้งาน</label>
+                                <select onchange="updateChecker('purpose', this.value)" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                    <option value="edu" ${checkerState.purpose === 'edu' ? 'selected' : ''}>เพื่อการศึกษา / รายงานส่งครู</option>
+                                    <option value="personal" ${checkerState.purpose === 'personal' ? 'selected' : ''}>ใช้ส่วนตัว (ไม่เผยแพร่หารายได้)</option>
+                                    <option value="commercial" ${checkerState.purpose === 'commercial' ? 'selected' : ''}>เชิงพาณิชย์ / โพสต์ขายของ / ยิงแอด</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 uppercase block mb-2">2. แหล่งที่มาของผลงาน</label>
+                                <select onchange="updateChecker('source', this.value)" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                    <option value="permitted" ${checkerState.source === 'permitted' ? 'selected' : ''}>ขออนุญาต / ซื้อลิขสิทธิ์แล้ว</option>
+                                    <option value="cc" ${checkerState.source === 'cc' ? 'selected' : ''}>คลังภาพ Creative Commons (CC)</option>
+                                    <option value="google" ${checkerState.source === 'google' ? 'selected' : ''}>เซฟจาก Google / Pinterest / โซเชียล</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 uppercase block mb-2">3. การให้เครดิตแหล่งที่มา</label>
+                                <select onchange="updateChecker('credit', this.value)" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                    <option value="yes" ${checkerState.credit === 'yes' ? 'selected' : ''}>ใส่เครดิตและลิงก์ที่มาครบถ้วน</option>
+                                    <option value="no" ${checkerState.credit === 'no' ? 'selected' : ''}>ไม่ได้ใส่เครดิต / ตัดลายน้ำออก</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border ${verdict.color} flex items-start gap-4 transition-all">
+                            <i data-lucide="${verdict.icon}" class="w-7 h-7 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg">${verdict.status}</h3>
+                                <p class="text-sm mt-1 leading-relaxed opacity-90">${verdict.detail}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${renderPageNavigation('#/law')}
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 3: DIGITAL ETHICS (#/ethics) ====================
+        function renderEthicsPage() {
+            const ccInfo = CC_LICENSES[activeCC];
+            const generatedCredit = `"${attrState.title || 'ชื่อผลงาน'}" โดย ${attrState.creator || 'ชื่อผู้สร้างสรรค์'} ภายใต้สัญญาอนุญาต ${attrState.license} ที่มา: ${attrState.url || 'https://...'}`;
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-up">
+                    <div class="mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-heading text-xs font-semibold mb-3">
+                            <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i> หน้า 3 • จริยธรรมดิจิทัล (Digital Ethics)
+                        </span>
+                        <h1 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">จริยธรรมการใช้ผลงานสร้างสรรค์บนโลกออนไลน์</h1>
+                    </div>
+
+                    <!-- ประเด็นจริยธรรม -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border-l-4 border-emerald-500 border-y border-r border-slate-200 dark:border-slate-800 shadow-sm mb-10">
+                        <span class="font-heading text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">ประเด็นจริยธรรม</span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mt-1.5">
+                            "การนำภาพวาดหรือภาพถ่ายของศิลปินมาตัดลายน้ำ ดัดแปลง หรือใช้ฝึก AI โดยไม่ขออนุญาต"
+                        </h2>
+                    </div>
+
+                    <!-- ผู้ได้รับผลกระทบ 3 กลุ่ม -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center mb-3"><i data-lucide="palette" class="w-5 h-5"></i></div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-1.5">1. เจ้าของผลงาน</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">สูญเสียรายได้จากการว่าจ้าง ขาดการรับรู้ในฐานะผู้สร้างสรรค์ และเสียกำลังใจผลิตงานใหม่</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center mb-3"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-1.5">2. ผู้บริโภคและผู้ติดตาม</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">เข้าใจผิดคิดว่าเพจนั้นเป็นผู้สร้างงานเอง ทำให้ตัดสินใจสนับสนุนผิดคน</p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mb-3"><i data-lucide="globe" class="w-5 h-5"></i></div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-1.5">3. สังคมนักสร้างสรรค์</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">เกิดวัฒนธรรมการลอกเลียนแบบ ทำลายคุณค่าของงานศิลปะและนวัตกรรมในสังคม</p>
+                        </div>
+                    </div>
+
+                    <!-- เปรียบเทียบทางเลือก 2 ทาง + ข้อเสนอ -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-rose-50/60 dark:bg-rose-950/20 rounded-3xl p-6 border border-rose-200 dark:border-rose-900/60">
+                            <span class="inline-block px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-heading text-xs font-bold mb-3">ทางเลือกที่ 1</span>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2">นำภาพมาใช้ฟรีโดยตัดเครดิตออก</h3>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">ประหยัดงบระยะสั้น แต่เอาเปรียบผู้สร้างสรรค์ ทำลายความเชื่อมั่น และเสี่ยงถูกฟ้องร้อง</p>
+                        </div>
+                        <div class="bg-emerald-50/70 dark:bg-emerald-950/20 rounded-3xl p-6 border-2 border-emerald-400 dark:border-emerald-700">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-600 text-white font-heading text-xs font-bold mb-3">ทางเลือกที่ 2 (ข้อเสนอที่แนะนำ)</span>
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2">ขออนุญาต ซื้อลิขสิทธิ์ หรือใช้คลังภาพ CC</h3>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">สร้างความไว้วางใจระยะยาว (Trust) เคารพสิทธิเจ้าของผลงาน และปลอดภัยจากข้อพิพาททางกฎหมาย</p>
+                        </div>
+                    </div>
+
+                    <!-- คู่มือสัญลักษณ์ Creative Commons แบบอินเทอร์แอคทีฟ -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-10">
+                        <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-4">คู่มือสัญลักษณ์ Creative Commons (คลิกเพื่อดูรายละเอียด)</h2>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            ${Object.keys(CC_LICENSES).map(code => `
+                                <button type="button" onclick="selectCC('${code}')" class="font-mono font-bold text-sm px-4 py-2 rounded-xl border transition-all cursor-pointer ${activeCC === code ? 'bg-indigo-600 text-white border-indigo-600 shadow' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                                    ${code}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="font-heading font-bold text-lg text-indigo-700 dark:text-indigo-300">${activeCC} — ${ccInfo.name}</h3>
+                                <div class="flex flex-wrap gap-2 text-xs font-heading font-semibold">
+                                    <span class="px-2.5 py-1 rounded-lg ${ccInfo.commercial ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">${ccInfo.commercial ? '✓ ใช้เชิงพาณิชย์ได้' : '✕ ห้ามใช้เชิงพาณิชย์'}</span>
+                                    <span class="px-2.5 py-1 rounded-lg ${ccInfo.modify ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">${ccInfo.modify ? '✓ ดัดแปลงได้' : '✕ ห้ามดัดแปลง'}</span>
+                                    <span class="px-2.5 py-1 rounded-lg ${ccInfo.credit ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">${ccInfo.credit ? '★ ต้องให้เครดิต' : 'ไม่ต้องให้เครดิต'}</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">${ccInfo.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- ฟีเจอร์พิเศษ: Smart Attribution Generator -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border-2 border-emerald-200 dark:border-emerald-900/60 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center"><i data-lucide="quote" class="w-5 h-5"></i></div>
+                            <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">เครื่องมือสร้างข้อความให้เครดิตอัตโนมัติ (Smart Attribution Generator)</h2>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">กรอกข้อมูลผลงานด้านล่างเพื่อสร้างข้อความเครดิตมาตรฐานพร้อมคัดลอกไปใช้งาน</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1.5">ชื่อผลงาน</label>
+                                <input type="text" value="${attrState.title}" oninput="updateAttr('title', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1.5">ชื่อผู้สร้างสรรค์</label>
+                                <input type="text" value="${attrState.creator}" oninput="updateAttr('creator', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1.5">ลิงก์ที่มา (URL)</label>
+                                <input type="text" value="${attrState.url}" oninput="updateAttr('url', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="font-heading text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1.5">สัญญาอนุญาต (License)</label>
+                                <select onchange="updateAttr('license', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                    <option value="CC BY 4.0" ${attrState.license === 'CC BY 4.0' ? 'selected' : ''}>CC BY 4.0</option>
+                                    <option value="CC BY-NC 4.0" ${attrState.license === 'CC BY-NC 4.0' ? 'selected' : ''}>CC BY-NC 4.0</option>
+                                    <option value="CC BY-SA 4.0" ${attrState.license === 'CC BY-SA 4.0' ? 'selected' : ''}>CC BY-SA 4.0</option>
+                                    <option value="CC0 (Public Domain)" ${attrState.license === 'CC0 (Public Domain)' ? 'selected' : ''}>CC0 (Public Domain)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900 text-emerald-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <p id="attr-output" class="text-sm font-mono break-all">${generatedCredit}</p>
+                            <button type="button" onclick="copyTextToClipboard(document.getElementById('attr-output').textContent, 'copy-attr-btn', 'คัดลอกเครดิต')" class="font-heading shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span id="copy-attr-btn">คัดลอกเครดิต</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${renderPageNavigation('#/ethics')}
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 4: DIGITAL SECURITY (#/security) ====================
+        function renderSecurityPage() {
+            const foundCount = Object.keys(phishingFound).length;
+            const checkedCount = checklistState.filter(Boolean).length;
+            const checkPct = Math.round((checkedCount / CHECKLIST_ITEMS.length) * 100);
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-up">
+                    <div class="mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-heading text-xs font-semibold mb-3">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> หน้า 4 • ความปลอดภัยดิจิทัล (Digital Security)
+                        </span>
+                        <h1 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">ความปลอดภัยไซเบอร์ที่เกี่ยวข้องกับสื่อและลิขสิทธิ์</h1>
+                    </div>
+
+                    <!-- 2 ความเสี่ยงหลัก + มาตรการป้องกัน -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 flex items-center justify-center shrink-0"><i data-lucide="bug" class="w-6 h-6"></i></div>
+                                    <h2 class="font-heading font-bold text-lg text-slate-900 dark:text-white">ความเสี่ยงที่ 1: มัลแวร์และแรนซัมแวร์จากไฟล์เถื่อน</h2>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                    มิจฉาชีพแฝงไฟล์อันตราย (<code class="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-mono text-xs">.exe</code>, <code class="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-mono text-xs">.scr</code>) ปลอมเป็นฟอนต์หรือโปรแกรมตัดต่อเถื่อน ทำให้เครื่องติดไวรัสหรือถูกเรียกค่าไถ่
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-sm text-emerald-950 dark:text-emerald-200">
+                                <strong class="font-heading block mb-1">มาตรการป้องกัน:</strong> โหลดสื่อจากเว็บทางการ เปิดดูนามสกุลไฟล์ก่อนเปิด และอัปเดต OS/Antivirus เสมอ
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0"><i data-lucide="mail-warning" class="w-6 h-6"></i></div>
+                                    <h2 class="font-heading font-bold text-lg text-slate-900 dark:text-white">ความเสี่ยงที่ 2: ฟิชชิงแอบอ้างละเมิดลิขสิทธิ์</h2>
+                                </div>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                    ส่งอีเมลหรือแชตปลอมข่มขู่ว่าจะปิดเพจใน 12-24 ชม. ฐานละเมิดลิขสิทธิ์ เพื่อหลอกให้คลิกลิงก์กรอกรหัสผ่านและยึดบัญชี
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-sm text-emerald-950 dark:text-emerald-200">
+                                <strong class="font-heading block mb-1">มาตรการป้องกัน:</strong> ตรวจชื่อโดเมนและอีเมลผู้ส่ง ไม่คลิกลิงก์ข่มขู่ และเปิดใช้งาน 2FA ผ่านแอป Authenticator
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ฟีเจอร์พิเศษ 1: Interactive Phishing Email Spotter -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border-2 border-rose-200 dark:border-rose-900/60 shadow-sm mb-10">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                            <div>
+                                <span class="font-heading text-xs font-bold text-rose-600 dark:text-rose-400 uppercase">Interactive Lab</span>
+                                <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">จำลองจับผิดอีเมลปลอมแอบอ้างลิขสิทธิ์ (Phishing Spotter)</h2>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">คลิกที่จุดน่าสงสัย 4 จุดภายในอีเมลจำลองด้านล่างเพื่อฝึกสังเกตกลโกง</p>
+                            </div>
+                            <div class="px-4 py-2 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-center shrink-0">
+                                <span class="font-heading font-bold text-lg text-rose-600 dark:text-rose-300">พบแล้ว ${foundCount} / 4 จุด</span>
+                            </div>
+                        </div>
+
+                        <!-- กล่องอีเมลปลอมจำลอง -->
+                        <div class="rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 overflow-hidden mb-5">
+                            <div class="px-5 py-3 bg-slate-200/70 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 text-xs sm:text-sm space-y-1">
+                                <div>
+                                    <span class="text-slate-500 dark:text-slate-400 font-semibold">จาก: </span>
+                                    <span onclick="spotPhish('sender')" class="phish-hotspot px-1.5 py-0.5 font-mono text-slate-900 dark:text-white ${phishingFound.sender ? 'phish-found' : ''}">Meta Support &lt;support@meta-copyright-alert99.xyz&gt;</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 dark:text-slate-400 font-semibold">หัวข้อ: </span>
+                                    <span class="font-semibold text-slate-900 dark:text-white">[ด่วนที่สุด] แจ้งเตือนการละเมิดลิขสิทธิ์บนเพจของคุณ</span>
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6 text-sm sm:text-base text-slate-800 dark:text-slate-200 space-y-3 leading-relaxed">
+                                <p>เรียน ผู้ดูแลเพจ,</p>
+                                <p>
+                                    ระบบตรวจพบว่าโพสต์ล่าสุดของคุณละเมิดลิขสิทธิ์บุคคลที่สาม
+                                    <span onclick="spotPhish('urgent')" class="phish-hotspot px-1.5 py-0.5 font-semibold text-rose-700 dark:text-rose-400 ${phishingFound.urgent ? 'phish-found' : ''}">บัญชีและเพจของคุณจะถูกลบถาวรภายใน 12 ชั่วโมง หากไม่ดำเนินการยืนยันตัวตนเดี๋ยวนี้!</span>
+                                </p>
+                                <p>
+                                    กรุณาคลิกลิงก์ยื่นอุทธรณ์ที่:
+                                    <span onclick="spotPhish('url')" class="phish-hotspot px-1.5 py-0.5 font-mono text-indigo-600 dark:text-indigo-400 underline ${phishingFound.url ? 'phish-found' : ''}">http://meta-appeal-verify.net/login-page</span>
+                                </p>
+                                <p>
+                                    <span onclick="spotPhish('password')" class="phish-hotspot px-1.5 py-0.5 ${phishingFound.password ? 'phish-found' : ''}">โปรดกรอกรหัสผ่านบัญชีและรหัสยืนยัน 6 หลัก (2FA) ในแบบฟอร์มเพื่อให้เจ้าหน้าที่ตรวจสอบสิทธิ์</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- คำอธิบายจุดที่จับผิดได้แล้ว -->
+                        <div class="space-y-2">
+                            ${Object.keys(phishingFound).length === 0 ? `
+                                <p class="text-xs text-slate-500 dark:text-slate-400 italic">* คำใบ้: ลองคลิกที่ อีเมลผู้ส่ง, ข้อความข่มขู่เวลา, ลิงก์ URL, และข้อความขอรหัสผ่าน</p>
+                            ` : Object.keys(phishingFound).map(key => `
+                                <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm animate-fade-up">
+                                    <strong class="font-heading text-emerald-800 dark:text-emerald-300">${PHISH_CLUES[key].title}:</strong>
+                                    <span class="text-slate-700 dark:text-slate-300"> ${PHISH_CLUES[key].desc}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- ลำดับรับมือ 3 ขั้นตอน + เทคนิคปกป้องผลงาน -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10">
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-heading font-bold text-sm flex items-center justify-center mb-3">1</span>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">ตัดอินเทอร์เน็ตทันที</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">ปิด Wi-Fi หรือถอดสาย LAN หากเผลอเปิดไฟล์อันตรายจากเว็บเถื่อน</p>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-heading font-bold text-sm flex items-center justify-center mb-3">2</span>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">เปลี่ยนรหัสผ่าน & เตะอุปกรณ์</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">เปลี่ยนรหัสใหม่จากเครื่องที่ปลอดภัย กด Log out all devices และเปิด 2FA</p>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-full bg-rose-600 text-white font-heading font-bold text-sm flex items-center justify-center mb-3">3</span>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white mb-1.5">เก็บหลักฐาน & โทร 1441</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">แคปหน้าจอ URL/อีเมลปลอม แจ้งแพลตฟอร์ม หรือโทรศูนย์ AOC 1441</p>
+                        </div>
+                    </div>
+
+                    <!-- ฟีเจอร์พิเศษ 2: Interactive Security Checklist (บันทึกใน localStorage) -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                            <div>
+                                <h2 class="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">เช็กลิสต์ความปลอดภัยทางไซเบอร์ (6 ข้อ)</h2>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">กดติ๊กข้อที่คุณปฏิบัติอยู่แล้ว (ระบบบันทึกค่าให้อัตโนมัติ)</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <span class="font-heading font-bold text-2xl text-indigo-600 dark:text-indigo-400">${checkPct}%</span>
+                                <span class="block text-xs text-slate-500 font-heading">${checkedCount}/${CHECKLIST_ITEMS.length} ข้อ</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+                            <div class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: ${checkPct}%"></div>
+                        </div>
+                        <div class="space-y-3">
+                            ${CHECKLIST_ITEMS.map((item, idx) => `
+                                <label onclick="toggleChecklist(${idx})" class="flex items-start gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${checklistState[idx] ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-indigo-300'}">
+                                    <div class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${checklistState[idx] ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'}">
+                                        ${checklistState[idx] ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                                    </div>
+                                    <div>
+                                        <span class="font-heading font-semibold text-sm sm:text-base block ${checklistState[idx] ? 'text-emerald-900 dark:text-emerald-200 line-through' : 'text-slate-900 dark:text-white'}">${item.title}</span>
+                                        <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 block mt-0.5">${item.desc}</span>
+                                    </div>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    ${renderPageNavigation('#/security')}
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 5: CASE STUDY (#/casestudy) ====================
+        function renderCaseStudyPage() {
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-up">
+                    <div class="mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-heading text-xs font-semibold mb-3">
+                            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> หน้า 5 • กรณีศึกษา (Case Study)
+                        </span>
+                        <h1 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">ภาพขนมปังเจ้าปัญหา: แอดมินเพจเซฟรูปจาก Pinterest มาตัดโลโก้และยิงแอด</h1>
+                    </div>
+
+                    <!-- บริบทและผู้เกี่ยวข้อง -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+                        <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-3">บริบทของเหตุการณ์</h2>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-5">
+                            แอดมินเพจร้านเบเกอรี่ออนไลน์แห่งหนึ่งต้องการทำภาพโปรโมชันเมนูใหม่แต่ไม่มีเวลาถ่ายภาพเอง จึงเซฟรูปขนมปังจาก Pinterest แล้ว<strong>ตัดโลโก้มุมภาพออก</strong> นำมาใส่ราคาและซื้อโฆษณา (ยิงแอด) บนโซเชียลมีเดีย ต่อมาช่างภาพเจ้าของภาพตัวจริงมาเห็นโฆษณาและส่งข้อความมาทวงถามความเป็นเจ้าของ
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs sm:text-sm font-heading font-medium">เจ้าของร้านเบเกอรี่</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-heading font-medium">แอดมินเพจ</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-heading font-medium">ช่างภาพเจ้าของผลงาน</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-heading font-medium">ลูกค้าที่เห็นโฆษณา</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Decision Simulator -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-8 shadow-md mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-heading text-xs font-bold mb-3">
+                            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> จำลองการตัดสินใจ (Decision Simulator)
+                        </span>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl mb-2">หากคุณเป็นเจ้าของร้านเบเกอรี่ คุณจะเลือกทางไหน?</h2>
+                        <p class="text-slate-300 text-sm mb-5">คลิกเลือกทางเลือกด้านล่างเพื่อจำลองผลลัพธ์ที่จะเกิดขึ้น</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button type="button" onclick="selectCaseDecision('1')" class="text-left p-5 rounded-2xl border-2 transition-all cursor-pointer ${caseDecision === '1' ? 'bg-rose-500/20 border-rose-400' : 'bg-white/5 border-white/15 hover:bg-white/10'}">
+                                <span class="font-heading text-xs font-bold text-rose-300 block mb-1">ทางเลือกที่ 1</span>
+                                <span class="font-heading font-semibold text-base block">ลบโพสต์เงียบๆ แล้วกดบล็อกช่างภาพเพื่อหนีปัญหา</span>
+                            </button>
+                            <button type="button" onclick="selectCaseDecision('2')" class="text-left p-5 rounded-2xl border-2 transition-all cursor-pointer ${caseDecision === '2' ? 'bg-emerald-500/20 border-emerald-400' : 'bg-white/5 border-white/15 hover:bg-white/10'}">
+                                <span class="font-heading text-xs font-bold text-emerald-300 block mb-1">ทางเลือกที่ 2</span>
+                                <span class="font-heading font-semibold text-base block">ขอโทษอย่างจริงใจ ลบภาพทันที และเจรจาชดเชยค่าลิขสิทธิ์</span>
+                            </button>
+                        </div>
+
+                        ${caseDecision === '1' ? `
+                            <div class="mt-5 p-5 rounded-2xl bg-rose-950/80 border border-rose-500/50 animate-fade-up text-sm text-rose-100">
+                                <strong class="font-heading text-rose-300 block mb-1">ผลลัพธ์จำลอง (ไม่แนะนำ): สถานการณ์บานปลาย</strong>
+                                ช่างภาพแคปหลักฐานโฆษณาไว้แล้ว การบล็อกหนีทำให้ช่างภาพยื่นแจ้งรายงานละเมิดลิขสิทธิ์ (DMCA) จนเพจร้านถูกสั่งปิด และยื่นฟ้องร้องเรียกค่าเสียหายในชั้นศาล
+                            </div>
+                        ` : ''}
+                        ${caseDecision === '2' ? `
+                            <div class="mt-5 p-5 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 animate-fade-up text-sm text-emerald-100">
+                                <strong class="font-heading text-emerald-300 block mb-1">ผลลัพธ์จำลอง (เหมาะสม): ยุติข้อพิพาทอย่างรับผิดชอบ</strong>
+                                การแสดงความจริงใจ ลบภาพทันที และเจรจาชดเชยอย่างเป็นธรรม ช่วยให้ยุติเรื่องนอกศาลได้ รักษาเพจร้านไม่ให้ถูกปิด และนำบทเรียนมาปรับมาตรฐานการทำงานของแอดมิน
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- วิเคราะห์ครบ 3 มิติ -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                        <div class="bg-indigo-50/70 dark:bg-indigo-950/30 rounded-3xl p-6 border border-indigo-200 dark:border-indigo-900">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-indigo-600 text-white font-heading text-xs font-bold mb-3">1. มิติกฎหมาย</span>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">ละเมิด พ.ร.บ. ลิขสิทธิ์ 2537 มาตรา 27 (ใช้เพื่อการค้าโดยไม่ได้รับอนุญาต) และผิดฐานลบข้อมูลบริหารสิทธิจากการตัดโลโก้</p>
+                        </div>
+                        <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-3xl p-6 border border-emerald-200 dark:border-emerald-900">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-emerald-600 text-white font-heading text-xs font-bold mb-3">2. มิติจริยธรรม</span>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">ไม่ให้เกียรติผู้สร้างสรรค์ เอาเปรียบแรงงานทางปัญญา และหลอกลวงลูกค้าให้เข้าใจผิดว่าภาพนั้นคือสินค้าจริงของร้าน</p>
+                        </div>
+                        <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-3xl p-6 border border-rose-200 dark:border-rose-900">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-rose-600 text-white font-heading text-xs font-bold mb-3">3. มิติความปลอดภัย</span>
+                            <p class="text-sm text-slate-700 dark:text-slate-300">เสี่ยงถูกยื่นรายงาน DMCA / Copyright Report ต่อแพลตฟอร์ม ทำให้บัญชีโฆษณาหรือเพจธุรกิจถูกปิดถาวร</p>
+                        </div>
+                    </div>
+
+                    <!-- กล่องสรุปบทเรียน Key Takeaways -->
+                    <div class="bg-amber-50 dark:bg-amber-950/30 rounded-3xl p-7 border border-amber-200 dark:border-amber-900">
+                        <h3 class="font-heading font-bold text-lg text-amber-950 dark:text-amber-300 mb-3 flex items-center gap-2">
+                            <i data-lucide="bookmark-check" class="w-5 h-5 text-amber-600"></i>
+                            สรุปบทเรียนสำคัญ (Key Takeaways)
+                        </h3>
+                        <ul class="space-y-2 text-sm text-amber-950 dark:text-amber-200">
+                            <li><strong>1.</strong> ภาพบน Pinterest มีเจ้าของลิขสิทธิ์ ไม่ใช่คลังภาพฟรีสำหรับขายของ</li>
+                            <li><strong>2.</strong> ควรถ่ายภาพสินค้าจริงหรือใช้ภาพจากคลังที่อนุญาตเชิงพาณิชย์เสมอ</li>
+                            <li><strong>3.</strong> เมื่อทำผิดพลาด การยอมรับผิด ลบภาพ และเจรจาคือทางออกที่เสียหายน้อยที่สุด</li>
+                        </ul>
+                    </div>
+
+                    ${renderPageNavigation('#/casestudy')}
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 6: QUIZ (#/quiz) ====================
+        function renderQuizPage() {
+            let totalScore = 0;
+            let dimScores = { law: 0, ethics: 0, security: 0 };
+            if (quizSubmitted) {
+                QUIZ_QUESTIONS.forEach(q => {
+                    if (userAnswers[q.id] === q.correct) {
+                        totalScore++;
+                        dimScores[q.dim]++;
+                    }
+                });
+            }
+
+            return `
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-up">
+                    <div class="mb-8">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-heading text-xs font-semibold mb-3">
+                            <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> หน้า 6 • แบบทดสอบวัดความเข้าใจ (Quiz)
+                        </span>
+                        <h1 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">แบบทดสอบ 6 ข้อ ครบทั้ง 3 มิติ</h1>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1.5">ตอบให้ครบทุกข้อเพื่อตรวจคะแนนรายมิติ และรับบัตรรับรองผลการเรียนรู้เมื่อได้ 4/6 คะแนนขึ้นไป</p>
+                    </div>
+
+                    ${quizSubmitted ? `
+                        <!-- สรุปคะแนนรวม + แยกรายมิติ -->
+                        <div class="bg-gradient-to-r ${totalScore >= 4 ? 'from-emerald-600 to-indigo-700' : 'from-amber-600 to-rose-700'} text-white rounded-3xl p-7 shadow-lg mb-8 animate-fade-up">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/20">
+                                <div>
+                                    <span class="font-heading text-xs uppercase text-white/80">คะแนนรวมของคุณ</span>
+                                    <h2 class="font-heading font-bold text-4xl mt-1">${totalScore} / ${QUIZ_QUESTIONS.length} คะแนน</h2>
+                                </div>
+                                <button type="button" onclick="resetQuiz()" class="font-heading inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-semibold text-sm cursor-pointer shrink-0">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> ทำแบบทดสอบใหม่
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 pt-5 text-center">
+                                <div class="p-3 rounded-2xl bg-white/10">
+                                    <span class="block text-xs text-white/80 font-heading">มิติกฎหมาย</span>
+                                    <span class="font-heading font-bold text-lg">${dimScores.law}/2</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-white/10">
+                                    <span class="block text-xs text-white/80 font-heading">มิติจริยธรรม</span>
+                                    <span class="font-heading font-bold text-lg">${dimScores.ethics}/2</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-white/10">
+                                    <span class="block text-xs text-white/80 font-heading">มิติความปลอดภัย</span>
+                                    <span class="font-heading font-bold text-lg">${dimScores.security}/2</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Certificate Preview (ปลดล็อกเมื่อได้ >= 4/6) -->
+                        ${totalScore >= 4 ? `
+                            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border-2 border-amber-400 shadow-md mb-8 animate-fade-up">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i data-lucide="award" class="w-6 h-6 text-amber-500"></i>
+                                        บัตรรับรองผลการเรียนรู้ (Interactive Certificate)
+                                    </h3>
+                                    <input type="text" value="${certName}" oninput="updateCertName(this.value)" placeholder="พิมพ์ชื่อ-นามสกุลของคุณที่นี่..." class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-400 focus:outline-none">
+                                </div>
+                                <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white text-center border-4 border-double border-amber-400/70">
+                                    <span class="font-heading text-xs uppercase tracking-widest text-amber-300">Certificate of Completion</span>
+                                    <h4 class="font-heading font-bold text-2xl sm:text-3xl mt-2 text-white">CopyRight Wise</h4>
+                                    <p class="text-xs sm:text-sm text-indigo-200 mt-1">ขอมอบบัตรรับรองนี้เพื่อแสดงว่า</p>
+                                    <p id="cert-name-display" class="font-heading font-bold text-2xl sm:text-3xl text-emerald-300 my-4 border-b border-white/20 pb-2 inline-block px-6">
+                                        ${certName || '[ พิมพ์ชื่อของคุณด้านบน ]'}
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+                                        ได้ผ่านการเรียนรู้และทดสอบความรู้ด้านกฎหมายลิขสิทธิ์ จริยธรรม และความปลอดภัยดิจิทัล ด้วยคะแนน <strong>${totalScore}/6 คะแนน</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        ` : ''}
+                    ` : ''}
+
+                    ${quizWarning ? `
+                        <div class="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 flex items-center gap-3 text-sm font-heading font-medium">
+                            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>
+                            <span>${quizWarning}</span>
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-5">
+                        ${QUIZ_QUESTIONS.map((q, qIdx) => {
+                            const selected = userAnswers[q.id];
+                            const isCorrect = selected === q.correct;
+                            return `
+                                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border ${quizSubmitted ? (isCorrect ? 'border-emerald-400' : 'border-rose-400') : 'border-slate-200 dark:border-slate-800'} shadow-sm">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="inline-block px-3 py-1 rounded-full text-xs font-heading font-semibold ${q.badgeClass}">${q.badge}</span>
+                                        ${quizSubmitted ? `<span class="font-heading text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? '✓ ตอบถูกต้อง' : '✕ ตอบไม่ถูกต้อง'}</span>` : ''}
+                                    </div>
+                                    <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-4">ข้อที่ ${qIdx + 1}: ${q.question}</h3>
+                                    <div class="space-y-2">
+                                        ${q.options.map((opt, oIdx) => {
+                                            let cls = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-800 dark:text-slate-200';
+                                            if (!quizSubmitted && selected === oIdx) {
+                                                cls = 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-500 text-indigo-950 dark:text-indigo-200 ring-1 ring-indigo-500';
+                                            } else if (quizSubmitted) {
+                                                if (oIdx === q.correct) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-200 font-semibold';
+                                                else if (selected === oIdx) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-900 dark:text-rose-200';
+                                                else cls = 'bg-slate-50/50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-800 text-slate-500';
+                                            }
+                                            return `
+                                                <button type="button" ${quizSubmitted ? 'disabled' : `onclick="selectQuizOption(${q.id}, ${oIdx})"`} class="w-full text-left px-4 py-3 rounded-xl border text-sm transition-all ${cls} ${quizSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+                                                    ${opt}
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                    ${quizSubmitted ? `
+                                        <div class="mt-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                            <strong class="font-heading text-indigo-600 dark:text-indigo-400">เฉลย:</strong> ${q.explanation}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${!quizSubmitted ? `
+                        <div class="mt-8 flex justify-center">
+                            <button type="button" onclick="submitQuiz()" class="font-heading inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg transition-all cursor-pointer">
+                                <i data-lucide="send" class="w-5 h-5"></i> ส่งคำตอบและตรวจคะแนน
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    ${renderPageNavigation('#/quiz')}
+                </div>
+            `;
+        }
+
+        // ==================== PAGE 7: REFERENCES & CREDITS (#/references) ====================
+        function renderReferencesPage() {
+            const refs = [
+                { type: 'แหล่งทางการไทย', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300', title: 'พระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 และที่แก้ไขเพิ่มเติม', org: 'กรมทรัพย์สินทางปัญญา กระทรวงพาณิชย์', url: 'https://www.ipthailand.go.th' },
+                { type: 'แหล่งทางการไทย', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300', title: 'คู่มือการใช้งานลิขสิทธิ์ที่เป็นธรรม (Fair Use Guidelines)', org: 'กรมทรัพย์สินทางปัญญา กระทรวงพาณิชย์', url: 'https://www.ipthailand.go.th' },
+                { type: 'แหล่งทางการไทย', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300', title: 'แนวทางการรับมือภัยคุกคามทางไซเบอร์และกลโกงฟิชชิง', org: 'สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)', url: 'https://www.etda.or.th' },
+                { type: 'แหล่งสากล', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300', title: 'About The Licenses (Creative Commons)', org: 'Creative Commons Organization', url: 'https://creativecommons.org/share-your-work/cclicenses/' }
+            ];
+
+            return `
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 animate-fade-up">
+                    <div class="mb-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-heading text-xs font-semibold mb-3">
+                            <i data-lucide="library" class="w-3.5 h-3.5"></i> หน้า 7 • แหล่งอ้างอิงและผู้จัดทำ (References & Credits)
+                        </span>
+                        <h1 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">แหล่งอ้างอิง เครดิตสื่อ และผู้จัดทำ</h1>
+                    </div>
+
+                    <!-- แหล่งอ้างอิง 4 แหล่ง -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+                        <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-5">รายการแหล่งอ้างอิง (References)</h2>
+                        <div class="space-y-3.5">
+                            ${refs.map((r, i) => `
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-heading font-bold mb-1.5 ${r.cls}">${r.type}</span>
+                                        <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white">${i + 1}. ${r.title}</h3>
+                                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${r.org}</p>
+                                    </div>
+                                    <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="font-heading shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-400 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors">
+                                        เปิดเว็บไซต์ <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- เครดิตสื่อ + ข้อมูลผู้จัดทำ (แก้ไขได้เร็วสำหรับพรีเซนต์) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-7 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h2 class="font-heading font-bold text-xl text-slate-900 dark:text-white mb-4">เครดิตสื่อและเครื่องมือพัฒนา</h2>
+                            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                                <li>• <strong>Tailwind CSS</strong> (MIT License) — จัดรูปแบบและรองรับ Dark Mode</li>
+                                <li>• <strong>Lucide Icons</strong> (ISC License) — ไอคอนประกอบ UI</li>
+                                <li>• <strong>Google Fonts</strong> (Prompt & Sarabun — OFL) — ชุดตัวอักษรภาษาไทย</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-indigo-50/70 dark:bg-indigo-950/30 rounded-3xl p-7 border border-indigo-200 dark:border-indigo-900">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="font-heading font-bold text-xl text-indigo-950 dark:text-indigo-200">ข้อมูลผู้จัดทำโครงการ</h2>
+                                <button type="button" onclick="toggleEditTeam()" class="font-heading text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                                    ${editingTeam ? 'บันทึกข้อมูล' : 'แก้ไขชื่อกลุ่ม'}
+                                </button>
+                            </div>
+                            ${editingTeam ? `
+                                <div class="space-y-2.5 text-sm">
+                                    <input type="text" value="${teamInfo.group}" oninput="updateTeamField('group', this.value)" placeholder="ชื่อกลุ่ม" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 text-slate-900 dark:text-white">
+                                    <input type="text" value="${teamInfo.members}" oninput="updateTeamField('members', this.value)" placeholder="รายชื่อสมาชิก" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 text-slate-900 dark:text-white">
+                                    <input type="text" value="${teamInfo.classRoom}" oninput="updateTeamField('classRoom', this.value)" placeholder="ชั้นเรียน / รายวิชา" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 text-slate-900 dark:text-white">
+                                    <input type="text" value="${teamInfo.school}" oninput="updateTeamField('school', this.value)" placeholder="สถานศึกษา" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 text-slate-900 dark:text-white">
+                                </div>
+                            ` : `
+                                <div class="space-y-2 text-sm text-indigo-950 dark:text-indigo-100">
+                                    <p><strong>ชื่อโครงการ:</strong> CopyRight Wise</p>
+                                    <p><strong>ชื่อกลุ่ม:</strong> ${teamInfo.group}</p>
+                                    <p><strong>สมาชิก:</strong> ${teamInfo.members}</p>
+                                    <p><strong>ชั้นเรียน/วิชา:</strong> ${teamInfo.classRoom}</p>
+                                    <p><strong>สถานศึกษา:</strong> ${teamInfo.school}</p>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+
+                    <!-- ตารางตรวจสอบความครบถ้วนตามโครงสร้าง 7 หน้าบังคับ -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                            <h2 class="font-heading font-bold text-lg text-slate-900 dark:text-white">แผนผังเว็บไซต์และสรุปความครบถ้วน (7 หน้าบังคับ)</h2>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100/80 dark:bg-slate-800 font-heading text-xs text-slate-600 dark:text-slate-300">
+                                        <th class="py-3 px-5">หน้าเว็บ</th>
+                                        <th class="py-3 px-5">Route URL</th>
+                                        <th class="py-3 px-5">สาระสำคัญและเครื่องมือ</th>
+                                        <th class="py-3 px-5">สถานะ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    ${ROUTES.map(r => `
+                                        <tr>
+                                            <td class="py-3 px-5 font-heading font-semibold text-slate-900 dark:text-white">${r.title}</td>
+                                            <td class="py-3 px-5 font-mono text-xs text-indigo-600 dark:text-indigo-400"><a href="${r.hash}" class="hover:underline">${r.hash}</a></td>
+                                            <td class="py-3 px-5 text-slate-600 dark:text-slate-400">${r.desc}</td>
+                                            <td class="py-3 px-5"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-heading text-xs font-bold">✓ ครบถ้วน</span></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    ${renderPageNavigation('#/references')}
+                </div>
+            `;
+        }
+
+        // ==================== INTERACTIVE HANDLERS ====================
+        function toggleMyth(id) {
+            flippedMyths[id] = !flippedMyths[id];
+            renderCurrentRoute(false);
+        }
+
+        function updateChecker(field, val) {
+            checkerState[field] = val;
+            renderCurrentRoute(false);
+        }
+
+        function selectCC(code) {
+            activeCC = code;
+            renderCurrentRoute(false);
+        }
+
+        function updateAttr(field, val) {
+            attrState[field] = val;
+            const out = document.getElementById('attr-output');
+            if (out) {
+                out.textContent = `"${attrState.title || 'ชื่อผลงาน'}" โดย ${attrState.creator || 'ชื่อผู้สร้างสรรค์'} ภายใต้สัญญาอนุญาต ${attrState.license} ที่มา: ${attrState.url || 'https://...'}`;
+            }
+        }
+
+        function spotPhish(key) {
+            phishingFound[key] = true;
+            renderCurrentRoute(false);
+        }
+
+        function toggleChecklist(idx) {
+            checklistState[idx] = !checklistState[idx];
+            saveStorage('cw_checklist', checklistState);
+            renderCurrentRoute(false);
+        }
+
+        function selectCaseDecision(val) {
+            caseDecision = val;
+            renderCurrentRoute(false);
+        }
+
+        function selectQuizOption(qId, optIdx) {
+            userAnswers[qId] = optIdx;
+            quizWarning = '';
+            renderCurrentRoute(false);
+        }
+
+        function submitQuiz() {
+            if (Object.keys(userAnswers).length < QUIZ_QUESTIONS.length) {
+                quizWarning = `กรุณาเลือกคำตอบให้ครบทั้ง ${QUIZ_QUESTIONS.length} ข้อก่อนกดส่งคำตอบครับ`;
+                renderCurrentRoute(false);
+                window.scrollTo({ top: 150, behavior: 'smooth' });
+                return;
+            }
+            quizWarning = '';
+            quizSubmitted = true;
+            renderCurrentRoute(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            quizSubmitted = false;
+            quizWarning = '';
+            renderCurrentRoute(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateCertName(val) {
+            certName = val;
+            const el = document.getElementById('cert-name-display');
+            if (el) el.textContent = val || '[ พิมพ์ชื่อของคุณด้านบน ]';
+        }
+
+        function toggleEditTeam() {
+            editingTeam = !editingTeam;
+            if (!editingTeam) saveStorage('cw_team_info', teamInfo);
+            renderCurrentRoute(false);
+        }
+
+        function updateTeamField(field, val) {
+            teamInfo[field] = val;
+        }
+
+        // ==================== HASH ROUTER ====================
+        function renderCurrentRoute(scrollToTop = true) {
+            let hash = window.location.hash || '#/home';
+            const routeInfo = ROUTES.find(r => r.hash === hash) || ROUTES[0];
+            hash = routeInfo.hash;
+
+            updateLearningProgress(hash);
+
+            document.getElementById('current-page-label').textContent = routeInfo.title;
+            document.getElementById('route-badge').textContent = routeInfo.hash;
+
+            // อัปเดตสถานะ Active ของเมนู Desktop & Mobile
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-route') === hash) {
+                    link.className = 'nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all';
+                } else {
+                    link.className = 'nav-link font-heading px-2.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-800 transition-all';
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                const isLast = link.getAttribute('data-route') === '#/references' ? ' sm:col-span-2' : '';
+                if (link.getAttribute('data-route') === hash) {
+                    link.className = 'mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition-colors' + isLast;
+                } else {
+                    link.className = 'mobile-nav-link font-heading px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors' + isLast;
+                }
+            });
+
+            // ปิด Mobile Menu
+            const drawer = document.getElementById('mobile-menu-drawer');
+            if (drawer && !drawer.classList.contains('hidden')) {
+                drawer.classList.add('hidden');
+                document.getElementById('menu-open-icon').classList.remove('hidden');
+                document.getElementById('menu-close-icon').classList.add('hidden');
+            }
+
+            const viewport = document.getElementById('app-viewport');
+            switch (hash) {
+                case '#/home': viewport.innerHTML = renderHomePage(); break;
+                case '#/law': viewport.innerHTML = renderLawPage(); break;
+                case '#/ethics': viewport.innerHTML = renderEthicsPage(); break;
+                case '#/security': viewport.innerHTML = renderSecurityPage(); break;
+                case '#/casestudy': viewport.innerHTML = renderCaseStudyPage(); break;
+                case '#/quiz': viewport.innerHTML = renderQuizPage(); break;
+                case '#/references': viewport.innerHTML = renderReferencesPage(); break;
+            }
+
+            if (window.lucide) lucide.createIcons();
+            if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== GLOBAL EVENTS ====================
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const drawer = document.getElementById('mobile-menu-drawer');
+            drawer.classList.toggle('hidden');
+            document.getElementById('menu-open-icon').classList.toggle('hidden');
+            document.getElementById('menu-close-icon').classList.toggle('hidden');
+        });
+
+        // Reading Progress Bar & Back to Top Visibility
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+            const bar = document.getElementById('reading-progress-bar');
+            if (bar) bar.style.width = `${pct}%`;
+
+            const backBtn = document.getElementById('back-to-top-btn');
+            if (backBtn) backBtn.classList.toggle('hidden', scrollTop < 300);
+        });
+
+        // ปิด Modal ด้วยปุ่ม ESC
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSearchModal();
+                closeSosModal();
+            }
+        });
+
+        window.addEventListener('hashchange', () => renderCurrentRoute(true));
+        window.addEventListener('DOMContentLoaded', () => {
+            initThemeAndFont();
+            if (!window.location.hash) window.location.hash = '#/home';
+            renderCurrentRoute(false);
+        });
+    </script>
+</body>
+</html>
