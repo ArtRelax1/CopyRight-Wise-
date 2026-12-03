@@ -176,9 +176,86 @@
             transform: translateY(-3px);
             box-shadow: 0 14px 30px -12px rgba(99, 102, 241, 0.25);
         }
+        /* พื้นหลังสีไล่เฉดเคลื่อนไหวละมุน (Light & Dark Mode) */
+        @keyframes gradientDrift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .bg-gradient-canvas {
+            background: linear-gradient(125deg, #eef2ff 0%, #fae8ff 28%, #e0f2fe 58%, #fef3c7 84%, #ecfdf5 100%);
+            background-size: 260% 260%;
+            animation: gradientDrift 18s ease-in-out infinite;
+        }
+        .dark .bg-gradient-canvas {
+            background: linear-gradient(125deg, #090d1f 0%, #1e1b4b 32%, #0f172a 62%, #1e1438 85%, #0b192c 100%);
+            background-size: 260% 260%;
+            animation: gradientDrift 20s ease-in-out infinite;
+        }
+        /* แสงออร่าไล่ตามเมาส์บนพื้นหลัง */
+        #mouse-aurora-glow {
+            background: radial-gradient(
+                520px circle at var(--mx, 50%) var(--my, 35%),
+                rgba(129, 140, 248, 0.24),
+                rgba(236, 72, 153, 0.14) 36%,
+                rgba(56, 189, 248, 0.08) 60%,
+                transparent 78%
+            );
+            transition: opacity 0.35s ease;
+        }
+        .dark #mouse-aurora-glow {
+            background: radial-gradient(
+                560px circle at var(--mx, 50%) var(--my, 35%),
+                rgba(99, 102, 241, 0.28),
+                rgba(217, 70, 239, 0.16) 36%,
+                rgba(45, 212, 191, 0.1) 60%,
+                transparent 78%
+            );
+        }
+        /* ประกายดาวเล็กๆ ลอยหายเมื่อขยับเมาส์ */
+        @keyframes sparkleFade {
+            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 0.95; }
+            50% { transform: translate(-50%, -85%) scale(1.1) rotate(90deg); opacity: 0.85; }
+            100% { transform: translate(-50%, -140%) scale(0.1) rotate(180deg); opacity: 0; }
+        }
+        .cursor-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 9999px;
+            animation: sparkleFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        /* เอฟเฟกต์การ์ดเนื้อหาเวลาเอาเมาส์ชี้: ยกตัวเล็กน้อย ขอบเรืองแสง และมีแสงพาดผ่าน */
+        main section.rounded-3xl,
+        main div.rounded-3xl.bg-white {
+            position: relative;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease;
+        }
+        main section.rounded-3xl:hover,
+        main div.rounded-3xl.bg-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 38px -18px rgba(99, 102, 241, 0.28), 0 0 0 1px rgba(167, 139, 250, 0.28);
+        }
+        .dark main section.rounded-3xl:hover,
+        .dark main div.rounded-3xl.bg-white:hover {
+            box-shadow: 0 20px 42px -18px rgba(139, 92, 246, 0.38), 0 0 0 1px rgba(129, 140, 248, 0.32);
+        }
+        /* ลูกกลมแสงพื้นหลังที่ขยับตามเมาส์แบบ Parallax */
+        .bg-parallax-orb {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-200">
+<body class="min-h-screen flex flex-col bg-gradient-canvas text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-300 relative">
+
+    <!-- ==================== INTERACTIVE GRADIENT & MOUSE AURORA BACKGROUND ==================== -->
+    <div id="interactive-bg-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div id="bg-orb-1" class="bg-parallax-orb absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-indigo-400/20 dark:bg-indigo-500/20 blur-3xl"></div>
+        <div id="bg-orb-2" class="bg-parallax-orb absolute top-1/3 -right-24 w-[30rem] h-[30rem] rounded-full bg-fuchsia-400/20 dark:bg-fuchsia-500/15 blur-3xl"></div>
+        <div id="bg-orb-3" class="bg-parallax-orb absolute -bottom-28 left-1/4 w-[26rem] h-[26rem] rounded-full bg-cyan-400/20 dark:bg-teal-400/15 blur-3xl"></div>
+        <div id="mouse-aurora-glow" class="absolute inset-0 opacity-0"></div>
+    </div>
 
     <!-- ==================== READING PROGRESS BAR (TOP) ==================== -->
     <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200/60 dark:bg-slate-800 z-[60]">
@@ -293,12 +370,12 @@
     </header>
 
     <!-- ==================== 2. MAIN CONTENT VIEWPORT ==================== -->
-    <main id="app-viewport" class="flex-grow">
+    <main id="app-viewport" class="flex-grow relative z-10">
         <!-- เนื้อหาของแต่ละหน้าจะถูกเรนเดอร์ที่นี่ผ่าน Hash Router -->
     </main>
 
     <!-- ==================== 3. FOOTER ==================== -->
-    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-16">
+    <footer class="relative z-10 bg-slate-950 text-slate-400 border-t border-slate-800 mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
                 <div>
@@ -415,8 +492,8 @@
     </div>
 
     <!-- ==================== 6.5 SEPARATE MODULE UI: QUIZ SCORE TRACKER PROGRAM ==================== -->
-    <div id="score-tracker-modal" onclick="if(event.target === this) window.QuizScoreTracker.close()" class="hidden fixed inset-0 z-[75] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-        <div id="tracker-modal-card" class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-indigo-200 dark:border-slate-700 flex flex-col overflow-hidden animate-fade-up">
+    <div id="score-tracker-modal" onclick="if(event.target === this) window.QuizScoreTracker.close()" class="hidden fixed inset-0 z-[75] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 lg:p-6">
+        <div id="tracker-modal-card" class="bg-white dark:bg-slate-900 w-full max-w-[96vw] xl:max-w-7xl max-h-[92vh] rounded-3xl shadow-2xl border border-indigo-200 dark:border-slate-700 flex flex-col overflow-hidden animate-fade-up">
             <!-- ส่วนหัวโปรแกรมเก็บคะแนน -->
             <div class="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 text-white p-5 flex items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-3">
@@ -596,17 +673,17 @@
                         <!-- ตารางแสดงรายชื่อผู้ทำแบบทดสอบและคะแนน -->
                         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
                             <div class="overflow-x-auto">
-                                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <table class="w-full min-w-[1040px] text-left text-xs sm:text-sm border-collapse">
                                     <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 font-heading">
                                         <tr>
-                                            <th class="py-3 px-3.5 w-12 text-center">#</th>
-                                            <th class="py-3 px-3.5">ชื่อ-นามสกุลผู้ทำแบบทดสอบ</th>
-                                            <th class="py-3 px-3.5">รหัส / กลุ่ม</th>
-                                            <th class="py-3 px-3.5 text-center">คะแนนที่ได้</th>
-                                            <th class="py-3 px-3.5 text-center">ผลรายข้อ (1–10)</th>
-                                            <th class="py-3 px-3.5 text-center">ระดับผลลัพธ์</th>
-                                            <th class="py-3 px-3.5">วัน-เวลาที่บันทึก</th>
-                                            <th class="py-3 px-3.5 text-right">จัดการ</th>
+                                            <th class="py-3.5 px-3.5 w-12 text-center whitespace-nowrap">#</th>
+                                            <th class="py-3.5 px-4 whitespace-nowrap">ชื่อ-นามสกุลผู้ทำแบบทดสอบ</th>
+                                            <th class="py-3.5 px-4 whitespace-nowrap">รหัส / กลุ่ม</th>
+                                            <th class="py-3.5 px-4 text-center whitespace-nowrap">คะแนนที่ได้</th>
+                                            <th class="py-3.5 px-4 text-center whitespace-nowrap">ผลรายข้อ (1–10)</th>
+                                            <th class="py-3.5 px-4 text-center whitespace-nowrap">ระดับผลลัพธ์</th>
+                                            <th class="py-3.5 px-4 whitespace-nowrap">วัน-เวลาที่บันทึก</th>
+                                            <th class="py-3.5 px-4 text-right whitespace-nowrap">จัดการ</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tracker-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
@@ -2864,6 +2941,53 @@
         // ฟังการเปลี่ยน Hash URL
         window.addEventListener('hashchange', () => renderCurrentRoute(true));
 
+        // ลูกเล่นพื้นหลังตอบสนองตามเมาส์: แสงออร่า + Parallax Orbs + ประกายสีพาสเทล
+        (function initInteractiveBackground() {
+            const glowEl = document.getElementById('mouse-aurora-glow');
+            const orb1 = document.getElementById('bg-orb-1');
+            const orb2 = document.getElementById('bg-orb-2');
+            const orb3 = document.getElementById('bg-orb-3');
+            const sparkleColors = ['#6366f1', '#ec4899', '#38bdf8', '#f59e0b', '#34d399', '#a855f7'];
+            let lastSparkleTime = 0;
+
+            window.addEventListener('pointermove', (e) => {
+                if (glowEl) {
+                    glowEl.style.setProperty('--mx', `${e.clientX}px`);
+                    glowEl.style.setProperty('--my', `${e.clientY}px`);
+                    glowEl.style.opacity = '1';
+                }
+
+                // ขยับลูกกลมแสงพื้นหลังเบาๆ ตามตำแหน่งเมาส์
+                const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+                const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+                if (orb1) orb1.style.transform = `translate3d(${nx * 24}px, ${ny * 20}px, 0)`;
+                if (orb2) orb2.style.transform = `translate3d(${nx * -28}px, ${ny * 24}px, 0)`;
+                if (orb3) orb3.style.transform = `translate3d(${nx * 18}px, ${ny * -22}px, 0)`;
+
+                // ปล่อยประกายสีเล็กๆ เบาๆ เมื่อขยับเมาส์ (จำกัดความถี่ไม่ให้รกตาและลื่นไหล)
+                const now = performance.now();
+                if (now - lastSparkleTime > 75) {
+                    lastSparkleTime = now;
+                    const dot = document.createElement('span');
+                    dot.className = 'cursor-sparkle';
+                    const size = 5 + Math.random() * 5;
+                    const color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+                    dot.style.width = `${size}px`;
+                    dot.style.height = `${size}px`;
+                    dot.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
+                    dot.style.top = `${e.clientY + (Math.random() * 14 - 7)}px`;
+                    dot.style.background = color;
+                    dot.style.boxShadow = `0 0 10px ${color}`;
+                    document.body.appendChild(dot);
+                    setTimeout(() => dot.remove(), 760);
+                }
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                if (glowEl) glowEl.style.opacity = '0';
+            });
+        })();
+
         // เริ่มต้นแอปพลิเคชันเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
         window.onload = function () {
             initThemeAndFont();
@@ -3017,41 +3141,45 @@
                 if (tableBtn) tableBtn.className = activeTab === 'table' ? activeCls : idleCls;
                 if (analyticsBtn) analyticsBtn.className = activeTab === 'analytics' ? activeCls : idleCls;
 
-                if (isTeacherUnlocked) {
-                    renderList();
+                if (activeTab === 'analytics') {
+                    updateStats();
                     renderAnalytics();
+                } else {
+                    renderList();
                 }
+                if (window.lucide) lucide.createIcons();
             }
 
-            // ตรวจสอบรหัสผ่านอาจารย์ผู้สอน
+            // ตรวจสอบรหัสผ่านอาจารย์ผู้สอน (123456)
             function verifyPasscode() {
                 const input = document.getElementById('tracker-passcode-input');
                 const errorEl = document.getElementById('tracker-auth-error');
-                const errorText = document.getElementById('tracker-auth-error-text');
+                const errorTextEl = document.getElementById('tracker-auth-error-text');
                 const lockBox = document.getElementById('tracker-lock-box');
                 const modalCard = document.getElementById('tracker-modal-card');
-                if (!input) return;
+                const entered = input ? input.value.trim() : '';
 
-                const entered = input.value.trim().toUpperCase();
                 if (entered === TEACHER_PASSCODE) {
                     isTeacherUnlocked = true;
                     failedAttempts = 0;
-                    input.value = '';
                     if (errorEl) errorEl.classList.add('hidden');
+                    if (input) input.value = '';
                     if (typeof playQuizTone === 'function') playQuizTone('unlock');
-                    updateAuthView();
-                    switchTab(activeTab);
                     if (modalCard) {
                         modalCard.classList.remove('animate-unlock-glow');
                         void modalCard.offsetWidth;
                         modalCard.classList.add('animate-unlock-glow');
                     }
-                    showToast('ยืนยันสิทธิ์อาจารย์ผู้สอนสำเร็จ — เปิดตารางคะแนนทั้งหมดแล้ว');
+                    updateAuthView();
+                    switchTab(activeTab);
+                    showToast('ยืนยันสิทธิ์อาจารย์ผู้สอนสำเร็จ! สามารถตรวจสอบคะแนนและคำตอบรายข้อได้แล้ว');
                 } else {
-                    failedAttempts++;
+                    failedAttempts += 1;
                     if (typeof playQuizTone === 'function') playQuizTone('warn');
-                    if (errorText) {
-                        errorText.textContent = `รหัสผ่านไม่ถูกต้อง (ลองผิด ${failedAttempts} ครั้ง) — สงวนสิทธิ์เฉพาะอาจารย์ผู้สอน`;
+                    if (errorTextEl) {
+                        errorTextEl.textContent = entered
+                            ? `รหัสผ่านไม่ถูกต้อง (ลองผิดครั้งที่ ${failedAttempts}) กรุณากรอกรหัสอาจารย์ผู้สอนอีกครั้ง`
+                            : 'กรุณากรอกรหัสผ่านอาจารย์ผู้สอนก่อนกดยืนยัน';
                     }
                     if (errorEl) errorEl.classList.remove('hidden');
                     if (lockBox) {
@@ -3059,52 +3187,72 @@
                         void lockBox.offsetWidth;
                         lockBox.classList.add('animate-shake');
                     }
-                    input.focus();
-                    input.select();
-                }
-            }
-
-            // ล็อกหน้าจอผู้สอนกลับเป็นสถานะต้องกรอกรหัสใหม่
-            function lock() {
-                isTeacherUnlocked = false;
-                pendingDeleteId = null;
-                isPasscodeVisible = false;
-                const input = document.getElementById('tracker-passcode-input');
-                const errorEl = document.getElementById('tracker-auth-error');
-                const eyeWrap = document.getElementById('tracker-eye-icon-wrap');
-                if (input) {
-                    input.value = '';
-                    input.type = 'password';
-                }
-                if (errorEl) errorEl.classList.add('hidden');
-                if (eyeWrap) {
-                    eyeWrap.innerHTML = '<i data-lucide="eye" class="w-4 h-4"></i>';
-                }
-                updateAuthView();
-                setTimeout(() => { if (input) input.focus(); }, 60);
-            }
-
-            // สลับการมองเห็นรหัสผ่านในช่องกรอก
-            function togglePasscodeVisibility() {
-                const input = document.getElementById('tracker-passcode-input');
-                const eyeWrap = document.getElementById('tracker-eye-icon-wrap');
-                if (!input) return;
-                isPasscodeVisible = !isPasscodeVisible;
-                input.type = isPasscodeVisible ? 'text' : 'password';
-                if (eyeWrap) {
-                    eyeWrap.innerHTML = isPasscodeVisible
-                        ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
-                        : '<i data-lucide="eye" class="w-4 h-4"></i>';
+                    if (input) {
+                        input.focus();
+                        input.select();
+                    }
                     if (window.lucide) lucide.createIcons();
                 }
             }
 
-            // เชื่อมต่อระบบเก็บข้อมูลกลางอัตโนมัติ (Fallback เป็นโหมดในหน่วยความจำหากเปิดไฟล์แบบออฟไลน์)
+            // ล็อกระบบอาจารย์กลับเป็นหน้าจอรหัสผ่าน
+            function lock() {
+                isTeacherUnlocked = false;
+                isPasscodeVisible = false;
+                pendingDeleteId = null;
+                expandedRowId = null;
+                const input = document.getElementById('tracker-passcode-input');
+                const eyeWrap = document.getElementById('tracker-eye-icon-wrap');
+                const errorEl = document.getElementById('tracker-auth-error');
+                if (input) {
+                    input.value = '';
+                    input.type = 'password';
+                }
+                if (eyeWrap) eyeWrap.innerHTML = '<i data-lucide="eye" class="w-4 h-4"></i>';
+                if (errorEl) errorEl.classList.add('hidden');
+                if (typeof playQuizTone === 'function') playQuizTone('select');
+                updateAuthView();
+            }
+
+            // สลับการแสดง/ซ่อนรหัสผ่านในช่องกรอกของอาจารย์
+            function togglePasscodeVisibility() {
+                const input = document.getElementById('tracker-passcode-input');
+                const eyeWrap = document.getElementById('tracker-eye-icon-wrap');
+                isPasscodeVisible = !isPasscodeVisible;
+                if (input) input.type = isPasscodeVisible ? 'text' : 'password';
+                if (eyeWrap) {
+                    eyeWrap.innerHTML = isPasscodeVisible
+                        ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
+                        : '<i data-lucide="eye" class="w-4 h-4"></i>';
+                }
+                if (window.lucide) lucide.createIcons();
+            }
+
+            // โหลดและบันทึกข้อมูลคะแนนในเครื่อง (LocalStorage) สำหรับกรณีใช้งานออฟไลน์/ทดสอบบนเบราว์เซอร์
+            function loadLocalRecords() {
+                try {
+                    const raw = localStorage.getItem('cw_quiz_score_records');
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveLocalRecords() {
+                try {
+                    localStorage.setItem('cw_quiz_score_records', JSON.stringify(records));
+                } catch {}
+            }
+
+            // เชื่อมต่อระบบเก็บข้อมูลกลางอัตโนมัติ (Fallback เป็นโหมดบันทึกในเครื่องหากเปิดไฟล์แบบออฟไลน์)
             async function init() {
+                records = loadLocalRecords();
+                syncBadgeCount();
+
                 if (typeof __firebase_config === 'undefined') {
-                    modeSubtitleText = 'บันทึกและตรวจสอบรายชื่อผู้ทำแบบทดสอบพร้อมคะแนนรายบุคคล (โหมดใช้งานในเซสชันปัจจุบัน)';
+                    modeSubtitleText = 'บันทึกและตรวจสอบรายชื่อผู้ทำแบบทดสอบพร้อมคะแนนและคำตอบรายข้อ (บันทึกในเครื่องอัตโนมัติ)';
                     updateAuthView();
-                    syncBadgeCount();
                     return;
                 }
 
@@ -3173,6 +3321,7 @@
                     syncBadgeCount();
                 }
             }
+
             // บันทึกคะแนนและคำตอบรายข้อเมื่อมีผู้ส่งแบบทดสอบในหน้า 6
             async function recordScore(entry) {
                 const total = Number(entry.total) || 10;
@@ -3186,6 +3335,80 @@
                     answers: (entry.answers && typeof entry.answers === 'object') ? { ...entry.answers } : null,
                     timestamp: Date.now()
                 };
+
+                if (isCloudReady && db && fsModules && currentUser) {
+                    try {
+                        const colRef = fsModules.collection(db, 'artifacts', appId, 'public', 'data', 'quiz_scores');
+                        await fsModules.addDoc(colRef, payload);
+                        return;
+                    } catch (err) {
+                        console.error('QuizScoreTracker cloud save error:', err);
+                    }
+                }
+
+                // บันทึกลงหน่วยความจำและ LocalStorage กรณีใช้งานแบบออฟไลน์
+                records.unshift({
+                    id: `local_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+                    ...payload
+                });
+                saveLocalRecords();
+                syncBadgeCount();
+                if (isTeacherUnlocked) {
+                    renderList();
+                    renderAnalytics();
+                }
+            }
+
+            // กรองและเรียงลำดับรายชื่อผู้ทำแบบทดสอบตามคำค้นหาและตัวเลือกเรียงลำดับ
+            function getFilteredRecords() {
+                const q = searchQuery.trim().toLowerCase();
+                let list = q
+                    ? records.filter(r =>
+                        String(r.name || '').toLowerCase().includes(q) ||
+                        String(r.studentId || '').toLowerCase().includes(q)
+                    )
+                    : [...records];
+
+                if (sortMode === 'highest') {
+                    list.sort((a, b) => b.percent - a.percent || b.score - a.score || b.timestamp - a.timestamp);
+                } else if (sortMode === 'lowest') {
+                    list.sort((a, b) => a.percent - b.percent || a.score - b.score || b.timestamp - a.timestamp);
+                } else if (sortMode === 'name') {
+                    list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'th'));
+                } else {
+                    list.sort((a, b) => b.timestamp - a.timestamp);
+                }
+                return list;
+            }
+
+            // อัปเดตตัวเลขการ์ดสถิติภาพรวม 4 ช่องด้านบนของหน้าอาจารย์
+            function updateStats() {
+                const totalEl = document.getElementById('tracker-stat-total');
+                const avgEl = document.getElementById('tracker-stat-avg');
+                const maxEl = document.getElementById('tracker-stat-max');
+                const passEl = document.getElementById('tracker-stat-pass');
+                const defaultTotal = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS.length : 10;
+
+                if (records.length === 0) {
+                    if (totalEl) totalEl.textContent = '0 คน';
+                    if (avgEl) avgEl.textContent = `0.0 / ${defaultTotal}`;
+                    if (maxEl) maxEl.textContent = `0 / ${defaultTotal}`;
+                    if (passEl) passEl.textContent = '0%';
+                    return;
+                }
+
+                const totalUsers = records.length;
+                const avgScore = (records.reduce((sum, r) => sum + r.score, 0) / totalUsers).toFixed(1);
+                const maxItem = records.reduce((best, r) => (r.score > best.score ? r : best), records[0]);
+                const passCount = records.filter(r => r.percent >= 50).length;
+                const passRate = Math.round((passCount / totalUsers) * 100);
+
+                if (totalEl) totalEl.textContent = `${totalUsers} คน`;
+                if (avgEl) avgEl.textContent = `${avgScore} / ${defaultTotal}`;
+                if (maxEl) maxEl.textContent = `${maxItem.score} / ${maxItem.total}`;
+                if (passEl) passEl.textContent = `${passRate}%`;
+            }
+
             // เรนเดอร์ตารางคะแนนทั้งหมดพร้อมดูรายละเอียดคำตอบรายข้อ (ถูก/ผิด) สำหรับอาจารย์
             function renderList() {
                 updateStats();
@@ -3226,14 +3449,14 @@
 
                     // แถบจุด 10 ข้อให้ผู้สอนมองเห็นทันทีว่าข้อไหนถูก (เขียว) ข้อไหนผิด (แดง)
                     const miniDots = hasAnswers && questions.length > 0
-                        ? `<div class="inline-flex items-center gap-1 flex-wrap justify-center max-w-[140px]">
+                        ? `<div class="inline-flex items-center gap-1 flex-nowrap justify-center whitespace-nowrap">
                             ${questions.map((q, qi) => {
                                 const chosen = item.answers[q.id];
                                 const ok = chosen === q.correct;
-                                return `<span title="ข้อ ${qi + 1}: ${ok ? 'ตอบถูก' : 'ตอบผิด'}" class="w-4 h-4 rounded-full text-[9px] font-heading font-bold inline-flex items-center justify-center text-white ${ok ? 'bg-emerald-500' : 'bg-rose-500'}">${qi + 1}</span>`;
+                                return `<span title="ข้อ ${qi + 1}: ${ok ? 'ตอบถูก' : 'ตอบผิด'}" class="w-5 h-5 rounded-full text-[10px] font-heading font-bold inline-flex items-center justify-center shrink-0 text-white shadow-sm ${ok ? 'bg-emerald-500' : 'bg-rose-500'}">${qi + 1}</span>`;
                             }).join('')}
                            </div>`
-                        : `<span class="text-[11px] text-slate-400">ไม่มีข้อมูลรายข้อ</span>`;
+                        : `<span class="text-[11px] text-slate-400 whitespace-nowrap">ไม่มีข้อมูลรายข้อ</span>`;
 
                     // แผงขยายแสดงคำตอบครบทุกข้อ (ข้อ 1–10) ของผู้ทำแบบทดสอบคนนั้น
                     const detailRow = isExpanded ? `
@@ -3291,23 +3514,23 @@
 
                     return `
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors ${isExpanded ? 'bg-indigo-50/40 dark:bg-indigo-950/20' : ''}">
-                            <td class="py-3 px-3.5 text-center font-heading font-semibold text-slate-500">${rankBadge}</td>
-                            <td class="py-3 px-3.5 font-heading font-semibold text-slate-900 dark:text-white">${escapeHtml(item.name)}</td>
-                            <td class="py-3 px-3.5 text-slate-600 dark:text-slate-300 font-mono text-xs">${escapeHtml(item.studentId)}</td>
-                            <td class="py-3 px-3.5 text-center">
-                                <div class="font-heading font-bold text-indigo-700 dark:text-indigo-300">
+                            <td class="py-3.5 px-3.5 text-center font-heading font-semibold text-slate-500 whitespace-nowrap">${rankBadge}</td>
+                            <td class="py-3.5 px-4 font-heading font-semibold text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(item.name)}</td>
+                            <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-mono text-xs whitespace-nowrap">${escapeHtml(item.studentId)}</td>
+                            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                <div class="font-heading font-bold text-indigo-700 dark:text-indigo-300 whitespace-nowrap">
                                     ${item.score} / ${item.total} <span class="text-xs font-normal text-slate-400">(${item.percent}%)</span>
                                 </div>
                                 <div class="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mx-auto mt-1">
                                     <div class="h-full bg-gradient-to-r ${barColor} rounded-full" style="width: ${item.percent}%"></div>
                                 </div>
                             </td>
-                            <td class="py-3 px-3.5 text-center">${miniDots}</td>
-                            <td class="py-3 px-3.5 text-center">
-                                <span class="font-heading text-xs font-bold px-2.5 py-1 rounded-full ${grade.cls}">${grade.label}</span>
+                            <td class="py-3.5 px-4 text-center whitespace-nowrap">${miniDots}</td>
+                            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap font-heading text-xs font-bold px-3 py-1 rounded-full ${grade.cls}">${grade.label}</span>
                             </td>
-                            <td class="py-3 px-3.5 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${formatDateTime(item.timestamp)}</td>
-                            <td class="py-3 px-3.5 text-right whitespace-nowrap space-x-1">
+                            <td class="py-3.5 px-4 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${formatDateTime(item.timestamp)}</td>
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
                                 <button type="button" onclick="window.QuizScoreTracker.toggleExpand('${escapeHtml(item.id)}')" class="font-heading text-xs font-bold px-2.5 py-1 rounded-lg ${isExpanded ? 'bg-indigo-600 text-white' : 'bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300'} transition-colors cursor-pointer">
                                     ${isExpanded ? 'ซ่อนรายข้อ' : 'ดูรายข้อ'}
                                 </button>
@@ -3452,6 +3675,7 @@
                         const docRef = fsModules.doc(db, 'artifacts', appId, 'public', 'data', 'quiz_scores', id);
                         await fsModules.deleteDoc(docRef);
                         pendingDeleteId = null;
+                        if (expandedRowId === id) expandedRowId = null;
                         showToast('ลบรายการคะแนนเรียบร้อยแล้ว');
                         return;
                     } catch (err) {
@@ -3459,7 +3683,9 @@
                     }
                 }
                 records = records.filter(r => r.id !== id);
+                saveLocalRecords();
                 pendingDeleteId = null;
+                if (expandedRowId === id) expandedRowId = null;
                 renderList();
                 renderAnalytics();
                 showToast('ลบรายการคะแนนเรียบร้อยแล้ว');
@@ -3471,6 +3697,30 @@
                 if (list.length === 0) {
                     showToast('ยังไม่มีข้อมูลคะแนนสำหรับคัดลอก');
                     return;
+                }
+                const lines = [
+                    'สรุปผลคะแนนแบบทดสอบ CopyRight Wise (DBT467)',
+                    '-----------------------------------------',
+                    ...list.map((r, i) =>
+                        `${i + 1}. ${r.name} (${r.studentId}) — ${r.score}/${r.total} คะแนน (${r.percent}% | ${getGradeInfo(r.percent).label}) [${formatDateTime(r.timestamp)}]`
+                    )
+                ];
+                const summaryText = lines.join('\n');
+                if (typeof copyTextFallback === 'function') {
+                    copyTextFallback(summaryText);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = summaryText;
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch {}
+                    document.body.removeChild(ta);
+                }
+                showToast('คัดลอกสรุปตารางคะแนนลงคลิปบอร์ดเรียบร้อยแล้ว');
+            }
+
             // ส่งออกตารางคะแนนพร้อมผลรายข้อ (ข้อ 1–10) เป็นไฟล์ CSV สำหรับเปิดใน Excel
             function exportCSV() {
                 const list = getFilteredRecords();
